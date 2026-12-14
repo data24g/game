@@ -1,573 +1,305 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Word Shooter – Gõ từ để bắn hạ</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới thiệu đội ngũ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--surface:#fff;--text:#1b2233;--muted:#6b7488;--accent:#4f46e5;--hit:#16a34a;--danger:#dc2626;--border:#d9deea;--canvas:#eef1fa;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--surface:#171c2e;--text:#e8ecf8;--muted:#8d97b3;--accent:#818cf8;--hit:#4ade80;--danger:#f87171;--border:#2a3250;--canvas:#0b0f1d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1220;--surface:#171c2e;--text:#e8ecf8;--muted:#8d97b3;--accent:#818cf8;--hit:#4ade80;--danger:#f87171;--border:#2a3250;--canvas:#0b0f1d;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--accent) 24%,transparent),transparent),radial-gradient(700px 400px at 100% 100%,color-mix(in srgb,#ec4899 14%,transparent),transparent),var(--bg);background-attachment:fixed;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{height:100%;display:flex;flex-direction:column;max-width:900px;margin:0 auto;padding:12px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(20,20,60,.12)}
-h1{margin:0 0 4px;font-size:1.7rem;background:linear-gradient(90deg,var(--accent),#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-p.sub{margin:0 0 14px;color:var(--muted);font-size:.95rem}
-textarea{width:100%;height:220px;resize:vertical;border:1px solid var(--border);border-radius:10px;padding:12px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--text)}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
-button{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(79,70,229,.3);transition:transform .15s,filter .15s}
-button:not(.card):hover{transform:translateY(-2px);filter:brightness(1.08)}
-button.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
-label{color:var(--muted);font-size:.9rem;display:flex;gap:6px;align-items:center}
-#setup{position:relative;height:100%;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#d61f69 0%,#9d2fb0 55%,#5b4bc4 100%);box-shadow:0 12px 34px rgba(60,10,90,.35)}
-.stars{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent) 0 0/180px 180px,radial-gradient(1px 1px at 100px 80px,#fff,transparent) 0 0/180px 180px,radial-gradient(1.5px 1.5px at 150px 140px,#ffe9c0,transparent) 0 0/180px 180px,radial-gradient(1px 1px at 60px 150px,#fff,transparent) 0 0/180px 180px;animation:tw 3s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.45}}
-.planet{position:absolute;left:50%;top:5%;transform:translateX(-50%);height:min(38vh,270px);animation:fl 5s ease-in-out infinite alternate}
-@keyframes fl{to{transform:translate(-50%,10px)}}
-.rock{position:absolute;bottom:0;height:min(42vh,260px)}
-.rock.l{left:8%}.rock.r{right:8%;transform:scaleX(-1)}
-.eye{filter:drop-shadow(0 0 6px #22d3ee);animation:ey 2.4s ease-in-out infinite alternate}
-@keyframes ey{to{opacity:.5}}
-.ground{position:absolute;left:-15%;right:-15%;bottom:-48%;height:70%;border-radius:50%;background:radial-gradient(ellipse at 50% 0,#ffd27a,#f0875a 55%,#b9477a)}
-.center{position:absolute;left:0;right:0;bottom:6%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0 12px}
-.logo{background:none;-webkit-text-fill-color:#fff;color:#fff;margin:0;font-size:clamp(1.6rem,6vw,2.6rem);letter-spacing:2px;text-shadow:0 3px 0 rgba(120,20,80,.55),0 0 26px rgba(255,255,255,.35)}
-.tag{margin:0;color:#ffe9d6;font-size:.95rem}
-.cnt{margin:2px 0 0;color:#fff;opacity:.85;font-size:.85rem}
-.menu{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.tl{position:absolute;top:14px;left:14px;z-index:5}.tr{position:absolute;top:14px;right:14px;z-index:5;display:flex;flex-direction:column;gap:10px}.bl{position:absolute;bottom:14px;left:14px;z-index:5}
-.jelly{border:0;border-radius:16px;font-weight:800;color:#6b3a00;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.6),0 5px 0 rgba(0,0,0,.22),0 8px 14px rgba(0,0,0,.25)}
-.jelly.yel{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05) 50%,rgba(255,255,255,0) 51%),linear-gradient(#ffe36e,#f6a313)}
-.jelly.blu{color:#0b4a73;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.08) 50%,rgba(255,255,255,0) 51%),linear-gradient(#c8f0ff,#62b6ea)}
-.jelly.ic{width:54px;height:54px;font-size:1.5rem;padding:0;display:grid;place-items:center}
-.jelly.big{padding:14px 26px;font-size:1.1rem;letter-spacing:.5px}
-.jelly:active{transform:translateY(3px)!important}
-.modal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,8,60,.62);padding:14px;z-index:20}
-.modal.open{display:flex}
-.box{position:relative;background:var(--surface);color:var(--text);border-radius:22px;padding:20px;width:100%;max-width:520px;max-height:100%;overflow:auto;box-shadow:0 14px 40px rgba(0,0,0,.4)}
-.box h2{margin:0 0 10px;font-size:1.2rem}
-.x{position:absolute;top:10px;right:10px;padding:4px 10px}
-#game{display:none;flex:1;min-height:0;flex-direction:column;gap:8px}
-#hud{display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:8px}
-#hud span.m{color:var(--muted);font-weight:500}
-#wrap{flex:1;min-height:0;position:relative;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#d61f69 0%,#9d2fb0 55%,#5b4bc4 100%)}
-canvas{width:100%;height:100%;display:block}
-#over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,14,28,.72);padding:16px}
-#over .panel{max-width:420px;width:100%;text-align:center;max-height:100%;overflow:auto}
-#missed{text-align:left;font-size:.9rem;color:var(--muted);margin:10px 0}
-#kb{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
-.hint{color:var(--muted);font-size:.85rem;text-align:center}
-#match{display:none;flex:1;min-height:0;flex-direction:column;gap:8px;position:relative}
-#mhud{display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:8px;flex-wrap:wrap}
-#mhud span.m{color:var(--muted);font-weight:500}
-#board{flex:1;min-height:0;overflow:auto;border-radius:20px;border:1px solid var(--border);background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent) 0 0/170px 170px,radial-gradient(1px 1px at 100px 90px,#fff,transparent) 0 0/170px 170px,linear-gradient(180deg,#d61f69 0%,#9d2fb0 55%,#5b4bc4 100%);padding:6px}
-#grid{position:relative;display:grid;height:100%}
-#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px #facc15);z-index:3}
-.card{margin:4px;padding:6px 4px;border:0;border-radius:12px;font-size:clamp(.72rem,2.3vw,1.05rem);font-weight:700;color:#fff;cursor:pointer;line-height:1.15;word-break:break-word;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 rgba(0,0,0,.28),0 6px 12px rgba(0,0,0,.18);transition:transform .15s,opacity .3s,box-shadow .15s}
-.card.en{background:linear-gradient(145deg,#6366f1,#2563eb);font-family:ui-monospace,Menlo,Consolas,monospace}
-.card.vi{background:linear-gradient(145deg,#f97316,#db2777)}
-.card:hover{transform:translateY(-2px)}
-.card.sel{transform:scale(1.07);box-shadow:0 0 0 3px #fff,0 0 18px 4px #facc15}
-.card.ok{opacity:0;transform:scale(.5) rotate(8deg);pointer-events:none}
-.card.bad{animation:sh .3s;box-shadow:0 0 0 3px var(--danger)}
-.card.hint{animation:pl .5s 3}
-@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@keyframes pl{50%{transform:scale(1.12)}}
-#mdone{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,14,28,.72);padding:16px;border-radius:16px}
-#exam{display:none;flex:1;min-height:0;flex-direction:column;gap:10px}
-#eTop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ecard{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;overflow:auto;flex:1;min-height:0;flex-direction:column}
-#eQ{font-size:1.08rem;line-height:1.55;font-weight:600}
-.evi{background:color-mix(in srgb,var(--accent) 10%,var(--bg));border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-bottom:10px;font-size:.95rem;line-height:1.5}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--bg);color:var(--text);border:2px solid var(--border);box-shadow:none;font-weight:600;font-size:.98rem}
-.opt.ok{border-color:var(--hit);background:color-mix(in srgb,var(--hit) 22%,var(--bg))}
-.opt.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 18%,var(--bg))}
+  :root{
+    --blue:#f2b98a;
+    --ink:#2b130b;
+    --text:#40302a;
+    --green:#f7b733;
+    --deep:#c8431f;
+    --paper:#fffaf4;
+    --ease:cubic-bezier(.65,0,.25,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans",Arial,sans-serif;background:var(--paper);color:var(--text)}
+
+  .viewport{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+    background:var(--paper);container-type:inline-size;touch-action:pan-y;user-select:none}
+
+  /* ---- Khung cố định (không chuyển động) ---- */
+  .logo{position:absolute;left:2.9cqw;top:1.6cqw;font-size:2.6cqw;font-style:italic;
+    letter-spacing:.9cqw;font-weight:500;z-index:5;
+    background:linear-gradient(90deg,var(--green),var(--deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .blue-top{position:absolute;right:0;top:0;width:25.7%;height:21.5cqw;background:var(--blue)}
+  .band{position:absolute;left:0;right:0;top:46.5%;height:9.5%;background:var(--blue)}
+  .bar1{position:absolute;left:3.5%;top:66%;width:3.3%;height:34%;background:var(--green)}
+  .bar2{position:absolute;left:8%;top:66%;width:19.8%;height:34%;
+    background:linear-gradient(90deg,var(--green),var(--deep))}
+
+  /* ---- Khung ảnh: mỗi khung chứa ảnh của cả 4 người, chỉ 1 ảnh hiện ---- */
+  .slot{position:absolute;overflow:hidden;background:#d9cfc6}
+  .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;
+    display:block;opacity:0;transform:scale(1.12);
+    transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
+  .slot img.on{opacity:1;transform:scale(1)}
+  .slot.main{left:5.5%;top:8.5%;width:22%;height:57.5%;z-index:2}
+  .slot.s1{left:31%;top:4%;width:18%;height:40%;cursor:pointer}
+  .slot.s2{left:52%;top:4%;width:18%;height:40%;cursor:pointer}
+  .slot.s3{left:73%;top:4%;width:18%;height:40%;cursor:pointer}
+
+  /* ---- Thông tin từng người ---- */
+  .info{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+  .info.on{visibility:visible}
+  .info .title,.info .sub,.info .desc{opacity:0;transform:translateY(14px);
+    transition:opacity .5s ease,transform .5s ease}
+  .info.on .title,.info.on .sub,.info.on .desc{opacity:1;transform:none;
+    transition:opacity .8s ease,transform .8s var(--ease)}
+  .info.on .title{transition-delay:.35s}
+  .info.on .sub{transition-delay:.5s}
+  .info.on .desc{transition-delay:.65s}
+  .info.leaving{visibility:visible}
+  /* Tên + chức danh nằm trong dải màu; phần giới thiệu nằm dưới dải, căn trái */
+  .head{position:absolute;left:31%;right:4.5%;top:46.5%;height:9.5%;
+    display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+  .title{font-weight:500;font-size:3.5cqw;line-height:1.15;color:var(--ink);white-space:nowrap}
+  .sub{font-weight:500;font-size:1.8cqw;letter-spacing:.3cqw;color:var(--ink);white-space:nowrap}
+  .desc{position:absolute;left:31%;right:5.5%;top:60.5%;
+    font-size:1.5cqw;line-height:1.7;color:var(--text);
+    border-left:.35cqw solid var(--deep);padding-left:1.6cqw}
+
+  /* ---- Điều khiển ---- */
+  .dot:focus-visible,.slot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .dots{position:absolute;left:31%;bottom:3%;display:flex;gap:.9cqw;z-index:10}
+  .dot{width:1.1cqw;height:1.1cqw;min-width:9px;min-height:9px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(200,67,31,.28);transition:all .3s}
+  .dot.on{background:var(--deep);width:3cqw;border-radius:1cqw}
+
+  /* ---- Ảnh "bay" từ khung này sang khung khác ---- */
+  .flyer{position:absolute;z-index:6;overflow:hidden;pointer-events:none;background:#d9cfc6;
+    box-shadow:0 1cqw 3cqw rgba(60,20,0,.28);
+    transition:left 1s var(--ease),top 1s var(--ease),width 1s var(--ease),height 1s var(--ease)}
+  .flyer img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+  .slot.hold img{opacity:0 !important;transition:none !important}
+  .slot.snap img,.slot img.gone{transition:none !important}
+  .slot img.gone{opacity:0 !important}
+
+  @media (prefers-reduced-motion:reduce){
+    .slot img,.info .title,.info .sub,.info .desc,.flyer{transition:none !important}
+  }
+
+  /* ---- Nội dung dự án: đơn giản, một màu nhấn ---- */
+  .page{max-width:1200px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);
+    align-items:start;padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,44px)}
+  .intro h1{font-weight:500;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1.15;color:var(--ink)}
+  .intro p{font-size:clamp(1rem,1.25vw,1.1rem);line-height:1.75;color:var(--text)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);
+    padding:clamp(24px,3.5vw,40px) 0 clamp(36px,6vw,72px)}
+  .step{border-top:1px solid rgba(43,19,11,.25);padding-top:18px}
+  .step .n{display:block;font-size:.95rem;font-weight:500;color:var(--deep);margin-bottom:8px}
+  .step h2{font-weight:500;font-size:clamp(1.2rem,1.8vw,1.5rem);color:var(--ink);margin-bottom:10px}
+  .step p{font-size:clamp(.95rem,1.1vw,1.04rem);line-height:1.75;color:var(--text)}
+
+  @media (max-width:760px){
+    .intro{grid-template-columns:1fr;gap:16px}
+    .steps{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="setup">
-    <div class="stars"></div>
-    <svg class="planet" viewBox="0 0 320 240" aria-hidden="true">
-      <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff5f9e"/></linearGradient><clipPath id="pc"><circle cx="160" cy="120" r="80"/></clipPath></defs>
-      <circle cx="160" cy="120" r="80" fill="url(#pg)"/>
-      <g clip-path="url(#pc)"><path d="M70 110C110 85 140 140 200 110S240 100 250 120V165H70Z" fill="#ff4f8b" opacity=".85"/><path d="M70 150C120 130 170 175 250 140V200H70Z" fill="#ff7bb0" opacity=".8"/><ellipse cx="125" cy="82" rx="24" ry="13" fill="#e0334f"/><circle cx="178" cy="72" r="7" fill="#ffd0a0"/><circle cx="208" cy="90" r="5" fill="#e0334f"/></g>
-      <path d="M58 150C10 105 100 60 150 98S290 120 275 70 205 15 190 62" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <svg class="rock l" viewBox="0 0 140 190" aria-hidden="true"><polygon points="8,190 25,90 50,10 70,60 85,0 112,72 132,190" fill="#8f2b3a"/><polygon points="50,10 70,60 60,190 30,190 25,90" fill="#6a1c2c"/><g class="eyes" fill="#22d3ee"><ellipse class="eye" cx="55" cy="95" rx="10" ry="4" transform="rotate(-20 55 95)"/><ellipse class="eye" cx="98" cy="122" rx="9" ry="4" transform="rotate(-15 98 122)"/><ellipse class="eye" cx="40" cy="150" rx="8" ry="3.5"/></g></svg>
-    <svg class="rock r" viewBox="0 0 140 190" aria-hidden="true"><polygon points="8,190 25,90 50,10 70,60 85,0 112,72 132,190" fill="#8f2b3a"/><polygon points="50,10 70,60 60,190 30,190 25,90" fill="#6a1c2c"/><g class="eyes" fill="#22d3ee"><ellipse class="eye" cx="55" cy="95" rx="10" ry="4" transform="rotate(-20 55 95)"/><ellipse class="eye" cx="98" cy="122" rx="9" ry="4" transform="rotate(-15 98 122)"/><ellipse class="eye" cx="40" cy="150" rx="8" ry="3.5"/></g></svg>
-    <div class="ground"></div>
-    <button class="jelly yel ic tl" id="bHelp" aria-label="Hướng dẫn">?</button>
-    <div class="tr"><button class="jelly yel ic" id="bWords" aria-label="Danh sách từ">📝</button><button class="jelly yel ic" id="bSet" aria-label="Cài đặt">⚙️</button></div>
-    <button class="jelly blu ic bl" id="bBest" aria-label="Điểm cao">🏆</button>
-    <div class="center">
-      <h1 class="logo">WORD SHOOTER</h1>
-      <p class="tag">Khám phá vùng đất bí ẩn của từ vựng</p>
-      <div class="menu"><button id="start" class="jelly yel big">BẮN TỪ</button><button id="startMatch" class="jelly blu big">NỐI THẺ</button><button id="startExam" class="jelly yel big">ÔN ĐỀ</button></div>
-      <p class="cnt" id="count"></p>
-    </div>
-    <div class="modal" id="mWords"><div class="box"><button class="ghost x" data-close>✕</button><h2>📝 Danh sách từ vựng</h2>
-      <p class="sub">Mỗi dòng một từ, có thể kèm nghĩa: <b>apple - quả táo</b></p>
-      <textarea id="words" spellcheck="false" placeholder="apple - quả táo&#10;journey - chuyến đi&#10;achieve&#10;borrow, lend, steady"></textarea>
-      <div class="row"><button class="ghost" id="sample">Dùng từ mẫu</button><button data-close>Xong</button></div></div></div>
-    <div class="modal" id="mSet"><div class="box"><button class="ghost x" data-close>✕</button><h2>⚙️ Cài đặt</h2>
-      <div class="row"><label>Chế độ bắn từ:
-        <select id="mode" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"><option value="en">Gõ từ tiếng Anh</option><option value="vi">Thấy nghĩa Việt → gõ từ Anh</option><option value="mix">Hỗn hợp (Việt tăng dần)</option></select></label></div>
-      <div class="row"><label><input type="checkbox" id="showMean" checked> Hiện nghĩa dưới từ tiếng Anh</label></div>
-      <div class="row"><label>Nối thẻ – số cặp mỗi màn:
-        <select id="pairs" style="padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text)"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>15</option></select></label></div>
-      <div class="row"><label><input type="checkbox" id="autoNext" checked> Tự động qua màn khi nối hết</label></div>
-      <div class="row"><button data-close>Xong</button></div></div></div>
-    <div class="modal" id="mHelp"><div class="box"><button class="ghost x" data-close>✕</button><h2>❓ Cách chơi</h2>
-      <p><b>🚀 Bắn từ:</b> gõ chữ cái đầu để khóa mục tiêu, gõ hết từ để bắn. Từ chạm đáy sẽ mất 1 mạng.</p>
-      <p><b>🃏 Nối thẻ:</b> chọn thẻ tiếng Anh và thẻ nghĩa Việt tương ứng để cả hai biến mất.</p>
-      <p class="sub">Nhập từ ở nút 📝, chỉnh chế độ ở nút ⚙️. Chế độ nối thẻ cần từ có nghĩa.</p><div class="row"><button data-close>Đã hiểu</button></div></div></div>
-    <div class="modal" id="mBest"><div class="box"><button class="ghost x" data-close>✕</button><h2>🏆 Điểm cao nhất</h2><div id="bestTxt"></div><div class="row"><button data-close>Đóng</button></div></div></div>
-  </div>
+<main class="page">
+<header class="intro">
+  <h1>How is AI changing the future of education: Perspectives from FPT university lecturers & student.</h1>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+</header>
 
-  <div id="game">
-    <div id="hud"><div>Điểm: <span id="score">0</span> <span class="m">· Cấp <span id="lvl">1</span></span></div><div id="lives"></div><button class="ghost" id="quit" style="padding:6px 12px">Thoát</button></div>
-    <div id="wrap"><canvas id="cv"></canvas>
-      <div id="over"><div class="panel">
-        <h1>Kết thúc!</h1>
-        <div id="stats"></div>
-        <div id="missed"></div>
-        <div class="row" style="justify-content:center"><button id="again">Chơi lại</button><button class="ghost" id="edit">Sửa danh sách</button></div>
-      </div></div>
-    </div>
-    <input id="kb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-    <div class="hint">Gõ chữ cái đầu để khóa mục tiêu, gõ hết từ để bắn · Esc: bỏ khóa</div>
-  </div>
-<div id="exam">
-    <div id="eTop"><button class="ghost" id="eBack" style="padding:6px 12px">‹ Menu</button><b id="eTitle">Ôn đề thi</b><span id="eProg"></span></div>
-    <div id="eSets" class="ecard"><h2 style="margin:0 0 8px">Chọn đề để ôn (10 câu/đề)</h2><label style="margin-bottom:10px"><input type="checkbox" id="eShuf" checked> Xáo trộn thứ tự câu hỏi</label><div id="eList"></div></div>
-    <div id="eBody" class="ecard" style="display:none"><div id="eQ"></div><div><button class="ghost" id="eTrBtn" style="padding:6px 14px;margin:10px 0">🌐 Dịch</button></div><div id="eTr" class="evi" style="display:none"></div><div id="eOpts"></div><div class="row"><button id="eNext" style="display:none">Câu tiếp ›</button></div></div>
-  </div>
-  <div id="match">
-    <div id="mhud"><div>Điểm: <span id="mscore">0</span> <span class="m">· Màn <span id="mlvl">1</span> · Còn <span id="mleft">0</span> cặp · Sai: <span id="mwrong">0</span></span></div>
-      <div><button class="ghost" id="mhint" style="padding:6px 12px">💡 Gợi ý</button> <button class="ghost" id="mshuf" style="padding:6px 12px">🔀 Xáo</button> <button class="ghost" id="mskip" style="padding:6px 12px">Qua màn ›</button> <button class="ghost" id="mquit" style="padding:6px 12px">Thoát</button></div></div>
-    <div id="board"><div id="grid"><svg id="lines" preserveAspectRatio="none" viewBox="0 0 1 1"></svg></div></div>
-    <div class="hint" id="mmsg"></div>
-    <div id="mdone"><div class="panel" style="text-align:center;max-width:380px;width:100%"><h1>🎉 Xong màn <span id="dlvl"></span>!</h1><p class="sub" id="dstat"></p><button id="mnext">Màn tiếp theo</button></div></div>
-  </div>
-</div>
+<section class="viewport" id="vp" aria-roledescription="carousel" aria-label="Giới thiệu đội ngũ">
+  <div class="logo" id="logo"></div>
+  <div class="blue-top"></div>
+  <div class="band"></div>
+  <div class="bar1"></div>
+  <div class="bar2"></div>
+
+  <div class="slot s1" id="s1" tabindex="0" role="button" aria-label="Xem người tiếp theo"></div>
+  <div class="slot s2" id="s2" tabindex="0" role="button" aria-label="Xem người thứ ba"></div>
+  <div class="slot s3" id="s3" tabindex="0" role="button" aria-label="Xem người thứ tư"></div>
+  <div class="slot main" id="main"></div>
+
+  <div id="infos"></div>
+
+  <div class="dots" id="dots"></div>
+</section>
+
+<section class="steps" aria-label="Dự án">
+  <article class="step">
+    <span class="n">1</span>
+    <h2>Method</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  </article>
+  <article class="step">
+    <span class="n">2</span>
+    <h2>Findings</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  </article>
+  <article class="step">
+    <span class="n">3</span>
+    <h2>Final product</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  </article>
+</section>
+</main>
+
 <script>
-const $=id=>document.getElementById(id);
-const SAMPLE="apple - quả táo\njourney - chuyến đi\nachieve - đạt được\nborrow - mượn\nsteady - vững vàng\nchallenge - thử thách\nbrave - dũng cảm\nforest - khu rừng\nreliable - đáng tin cậy\nimprove - cải thiện";
-try{const s=localStorage.getItem("ws_words");$("words").value=s!==null?s:SAMPLE}catch(e){$("words").value=SAMPLE}
-function parse(t){
-  const out=[],seen=new Set();
-  t.split(/\n/).forEach(line=>{
-    line=line.trim();if(!line)return;
-    let parts=/[-–:\t]/.test(line)?[line]:line.split(",");
-    parts.forEach(p=>{
-      const m=p.split(/\s*[-–:\t]\s*/);
-      const w=(m[0]||"").trim().toLowerCase().replace(/[^a-z'\- ]/g,"");
-      if(!w||w.length>24||seen.has(w))return;
-      seen.add(w);out.push({text:w,mean:(m.slice(1).join(" - ")||"").trim()});
-    });
+/* ====== SỬA THÔNG TIN 4 NGƯỜI Ở ĐÂY ======
+   photo: link ảnh người (ảnh dọc, mặt ở phần trên sẽ đẹp nhất)
+   Khung lớn bên trái = người đang giới thiệu.
+   Ba khung ảnh phía trên = 3 người còn lại, theo thứ tự sẽ được giới thiệu tiếp. */
+var LOGO = "LOGO";
+var PEOPLE = [
+  { name:"Đoàn Nam Hải",  role:"Leader",
+    photo:"https://drive.google.com/thumbnail?id=1K_RWB7rHxzQMrN9F6p6bPdwkAL4IRSXl&sz=w1000",
+    desc:"Hello! My name is Doan Nam Hai, and I am 18 years old. I am a creative person who enjoys art, drawing, and exploring new ideas. I am particularly interested in digital art and animation because I love expressing emotions and telling stories through visuals. I also enjoy learning about technology and how AI can make our lives and education better. I hope to develop my skills, gain new experiences, and create something meaningful in the future." },
+  { name:"Lý Anh Huy",   role:"Member",
+    photo:"https://drive.google.com/thumbnail?id=1KWGyFbtn2CLYi-CaCUXEQxFD9wEBi0P1&sz=w1000",
+    desc:"Hello! My name is Ly Anh Huy. I enjoy playing badminton and going to the gym in my free time. I study English because I want to talk to people from other countries and get a good job in the future." },
+  { name:"Nguyễn Việt Tiến",   role:"Member",
+    photo:"https://drive.google.com/thumbnail?id=1a5h2OoJnltEYGIJNBT4RwZGUn3x9ujA-&sz=w1000",
+    desc:"Hello! My name is Nguyen Viet Tien. I am 17 years old and I come from Ninh Binh, Vietnam. I enjoy playing badminton and going to the gym in my free time. I study English because I want to communicate confidently with people from different countries and broaden my career opportunities in the future." },
+  { name:"Lý Tuấn Trường",    role:"Member",
+    photo:"https://drive.google.com/thumbnail?id=1W0stk341jK2Wkh2P0amCiHfdzdkVwU8f&sz=w1000",
+    desc:"Hello! My name is Ly Tuan Truong. I am 19 years old. I come from Hanoi. I like playing games and listening to music in my free time. I study English because I want to talk to people from other countries and get a good job in the future" }
+];
+var AUTO_MS = 5000; /* thời gian tự chuyển (ms); đặt 0 để tắt */
+
+/* ====== MÃ CHẠY - KHÔNG CẦN SỬA ====== */
+var N = PEOPLE.length, cur = 0, timer = null;
+var vp = document.getElementById('vp');
+document.getElementById('logo').textContent = LOGO;
+var slots = [
+  { el:document.getElementById('main'), off:0 },
+  { el:document.getElementById('s1'),   off:1 },
+  { el:document.getElementById('s2'),   off:2 },
+  { el:document.getElementById('s3'),   off:3 }
+];
+var infos = document.getElementById('infos'), dotsEl = document.getElementById('dots');
+
+slots.forEach(function(s){
+  PEOPLE.forEach(function(p){
+    var im = document.createElement('img'); im.src = p.photo; im.alt = ''; s.el.appendChild(im);
   });
-  return out;
-}
-function upd(){$("count").textContent="Số từ hợp lệ: "+parse($("words").value).length}
-$("words").addEventListener("input",upd);upd();
-$("sample").onclick=()=>{$("words").value=SAMPLE;upd()};
-
-const cv=$("cv"),ctx=cv.getContext("2d");
-let W=0,H=0,dpr=1,list=[],G=null,raf=0,last=0,stars=[];
-function resize(){const r=$("wrap").getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-window.addEventListener("resize",()=>{if($("game").style.display==="flex")resize()});
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function newGame(){
-  G={words:[],lasers:[],parts:[],score:0,lives:5,level:1,killed:0,keys:0,hits:0,target:null,queue:[],spawn:0,over:false,missed:new Set(),shake:0};
-  $("over").style.display="none";hud();
-}
-function hud(){$("score").textContent=G.score;$("lvl").textContent=G.level;$("lives").textContent="❤️".repeat(Math.max(G.lives,0))}
-function spawn(){
-  if(!G.queue.length)G.queue=shuffle(list);
-  let tries=0,item;
-  do{item=G.queue.shift();if(!G.queue.length)G.queue=shuffle(list);tries++}
-  while(tries<6&&G.words.some(w=>w.text[0]===item.text[0]||w.text===item.text)&&list.length>1);
-  const mode=$("mode").value;
-  G.sp=(G.sp||0)+1;
-  const pVi=Math.min(.8,.1+(G.sp-1)*.02);
-  const vn=mode==="vi"||(mode==="mix"&&item.mean&&Math.random()<pVi);
-  ctx.font="600 22px ui-monospace,Menlo,Consolas,monospace";
-  let w=ctx.measureText(item.text).width;
-  if(vn){ctx.font="600 19px system-ui,sans-serif";w=Math.max(w,ctx.measureText(item.mean).width)}
-  const x=Math.max(10,Math.min(W-w-10,Math.random()*(W-w-20)+10));
-  G.words.push({text:item.text,mean:item.mean,vn,x,y:-10,w,speed:(28+G.level*7)*(0.85+Math.random()*0.3),typed:0});
-}
-function explode(x,y,c){for(let i=0;i<18;i++){const a=Math.random()*6.283,s=40+Math.random()*140;G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.6,c})}}
-
-function loop(t){
-  const dt=Math.min((t-last)/1000||0,.05);last=t;
-  if(!G.over){
-    G.spawn-=dt;
-    if(G.spawn<=0){spawn();G.spawn=Math.max(.9,2.6-G.level*.18)}
-    for(const w of G.words){w.y+=w.speed*dt}
-    for(const w of G.words.slice()){
-      if(w.y>H-46){
-        G.words.splice(G.words.indexOf(w),1);G.lives--;G.shake=.3;G.missed.add(w.text+(w.mean?" – "+w.mean:""));
-        if(G.target===w)G.target=null;explode(w.x+w.w/2,H-46,css("--danger"));hud();
-        if(G.lives<=0){end()}
-      }
-    }
-  }
-  for(const l of G.lasers)l.life-=dt;G.lasers=G.lasers.filter(l=>l.life>0);
-  for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}G.parts=G.parts.filter(p=>p.l>0);
-  G.shake=Math.max(0,G.shake-dt);
-  draw();raf=requestAnimationFrame(loop);
-}
-function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  if(!stars.length)stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.4,v:6+Math.random()*16}));
-  const tt=performance.now()/1000;ctx.fillStyle="#fff";
-  for(const s of stars){ctx.globalAlpha=.25+s.s*.2;ctx.fillRect(s.x*W,(s.y*H+tt*s.v)%H,s.s,s.s)}ctx.globalAlpha=1;
-  const acc=css("--accent"),hit=css("--hit"),txt=css("--text"),mut=css("--muted"),dan=css("--danger");
-  ctx.save();if(G.shake>0)ctx.translate((Math.random()-.5)*6,(Math.random()-.5)*6);
-  ctx.strokeStyle=dan;ctx.globalAlpha=.25;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(0,H-46);ctx.lineTo(W,H-46);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
-  const gg=ctx.createLinearGradient(0,H-70,0,H);gg.addColorStop(0,"rgba(255,190,100,0)");gg.addColorStop(1,"rgba(255,200,110,.6)");ctx.fillStyle=gg;ctx.fillRect(0,H-70,W,70);
-  ctx.textBaseline="middle";
-  for(const w of G.words){
-    ctx.font="600 22px ui-monospace,Menlo,Consolas,monospace";
-    const isT=G.target===w;
-    const hh=(w.vn||(w.mean&&$("showMean").checked))?58:36;
-    ctx.save();ctx.globalAlpha=.92;ctx.fillStyle=css("--surface");rr(w.x-10,w.y-18,w.w+20,hh,12);ctx.fill();
-    ctx.globalAlpha=1;ctx.lineWidth=isT?2.5:1;ctx.strokeStyle=isT?acc:css("--border");if(isT){ctx.shadowColor=acc;ctx.shadowBlur=14}ctx.stroke();ctx.restore();
-    const done=w.text.slice(0,w.typed),rest=w.text.slice(w.typed);
-    if(w.vn){
-      ctx.font="600 19px system-ui,sans-serif";ctx.fillStyle=acc;ctx.fillText(w.mean,w.x,w.y);
-      ctx.font="600 20px ui-monospace,Menlo,Consolas,monospace";
-      ctx.fillStyle=hit;ctx.fillText(done,w.x,w.y+26);
-      ctx.fillStyle=mut;ctx.fillText("_".repeat(rest.length).split("").join(" "),w.x+ctx.measureText(done).width+(done?0:0),w.y+26);
-    }else{
-    ctx.fillStyle=hit;ctx.fillText(done,w.x,w.y);
-    ctx.fillStyle=txt;ctx.fillText(rest,w.x+ctx.measureText(done).width,w.y);
-    }
-    if(!w.vn&&w.mean&&$("showMean").checked){ctx.font="13px system-ui,sans-serif";ctx.fillStyle=mut;ctx.fillText(w.mean,w.x,w.y+24)}
-  }
-  for(const l of G.lasers){ctx.strokeStyle=acc;ctx.globalAlpha=Math.max(l.life/.15,0);ctx.lineWidth=4;ctx.shadowColor=acc;ctx.shadowBlur=16;ctx.beginPath();ctx.moveTo(l.x1,l.y1);ctx.lineTo(l.x2,l.y2);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1;ctx.shadowBlur=0}
-  for(const p of G.parts){ctx.globalAlpha=Math.max(p.l/.6,0);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,4,4)}
-  ctx.globalAlpha=1;
-  // ship
-  const sx=W/2,sy=H-22,fl=3+Math.random()*5;
-  ctx.fillStyle="#fb923c";ctx.beginPath();ctx.moveTo(sx-6,sy+9);ctx.lineTo(sx,sy+12+fl);ctx.lineTo(sx+6,sy+9);ctx.fill();
-  ctx.shadowColor=acc;ctx.shadowBlur=18;const gr=ctx.createLinearGradient(sx,sy-16,sx,sy+14);gr.addColorStop(0,"#fff");gr.addColorStop(1,acc);ctx.fillStyle=gr;
-  ctx.beginPath();ctx.moveTo(sx,sy-16);ctx.lineTo(sx+18,sy+14);ctx.lineTo(sx,sy+7);ctx.lineTo(sx-18,sy+14);ctx.closePath();ctx.fill();ctx.shadowBlur=0;
-  ctx.restore();
-}
-function shoot(w){
-  G.lasers.push({x1:W/2,y1:H-38,x2:w.x+w.w/2,y2:w.y,life:.15});
-  explode(w.x+w.w/2,w.y,css("--hit"));
-  G.words.splice(G.words.indexOf(w),1);G.target=null;
-  G.killed++;G.score+=w.text.length*10+G.level*5;
-  if(G.killed%8===0)G.level++;
-  hud();
-}
-function onKey(e){
-  if(!G||G.over||$("game").style.display!=="flex")return;
-  if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.key==="Escape"){if(G.target){G.target.typed=0;G.target=null}return}
-  if(e.key.length!==1)return;
-  const k=e.key.toLowerCase();
-  if(!/[a-z'\- ]/.test(k))return;
-  if(k===" ")e.preventDefault();
-  G.keys++;
-  if(!G.target){
-    const c=G.words.filter(w=>w.text[0]===k).sort((a,b)=>b.y-a.y)[0];
-    if(!c){G.shake=.12;return}
-    G.target=c;
-  }
-  const w=G.target;
-  if(w.text[w.typed]===k){w.typed++;G.hits++;if(w.typed>=w.text.length)shoot(w)}
-  else G.shake=.1;
-}
-window.addEventListener("keydown",onKey);
-
-function end(){
-  G.over=true;saveBest("shoot",G.score);
-  const acc=G.keys?Math.round(G.hits/G.keys*100):0;
-  $("stats").innerHTML="<p style='font-size:1.1rem'>Điểm: <b>"+G.score+"</b> · Cấp "+G.level+"</p><p class='sub'>Đã bắn: "+G.killed+" từ · Chính xác: "+acc+"%</p>";
-  const m=[...G.missed];
-  $("missed").innerHTML=m.length?"<b style='color:var(--text)'>Từ cần ôn lại:</b><br>"+m.map(s=>"• "+s.replace(/</g,"&lt;")).join("<br>"):"";
-  $("over").style.display="flex";
-}
-function begin(){
-  list=parse($("words").value);
-  if(!list.length){alert("Hãy nhập ít nhất 1 từ tiếng Anh.");return}
-  if($("mode").value==="vi"){
-    list=list.filter(x=>x.mean);
-    if(!list.length){alert("Chế độ này cần danh sách có nghĩa, ví dụ: apple - quả táo");return}
-  }
-  try{localStorage.setItem("ws_words",$("words").value)}catch(e){}
-  $("setup").style.display="none";$("game").style.display="flex";
-  resize();newGame();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-  $("kb").focus();
-}
-function toSetup(){cancelAnimationFrame(raf);$("game").style.display="none";$("setup").style.display="block"}
-
-let M=null,T=[];
-const MSG="Chọn 1 thẻ Anh và 1 thẻ nghĩa Việt tương ứng";
-function mStart(){
-  const all=parse($("words").value).filter(x=>x.mean);
-  if(all.length<2){alert("Chế độ nối thẻ cần ít nhất 2 từ có nghĩa, ví dụ: apple - quả táo");return}
-  try{localStorage.setItem("ws_words",$("words").value)}catch(e){}
-  M={all,queue:[],score:0,level:0,wrong:0,combo:0,pairs:Math.min(+$("pairs").value,all.length),sel:null,left:0,levelWrong:0,R:0,C:0};
-  $("setup").style.display="none";$("match").style.display="flex";mLevel();
-}
-function mLevel(){
-  if(!M)return;
-  M.level++;M.levelWrong=0;M.sel=null;
-  const bw=Math.max($("board").clientWidth-12,200),bh=Math.max($("board").clientHeight-12,200);
-  const fit=n=>{let b=null;for(let r=1;r<=n;r++){if(n%r)continue;const c=n/r,sc=Math.abs(Math.log((bw/c)/(bh/r)/1.6));if(!b||sc<b.sc)b={r,c,sc}}return b};
-  let best=null;
-  for(let q=M.pairs;q>=Math.max(2,M.pairs-2);q--){const f=fit(2*q);if(!best||f.sc<best.sc-.15)best={q,r:f.r,c:f.c,sc:f.sc}}
-  const rows=best.r,cols=best.c,pick=[];
-  while(pick.length<best.q){if(!M.queue.length)M.queue=shuffle(M.all);const it=M.queue.shift();if(!pick.includes(it))pick.push(it)}
-  const tiles=[];pick.forEach(it=>tiles.push({side:"en",text:it.text,key:it.mean},{side:"vi",text:it.mean,key:it.mean}));
-  const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([r,c]);
-  const pos=shuffle(cells);M.R=rows;M.C=cols;
-  T=shuffle(tiles);T.forEach((t,i)=>{t.r=pos[i][0];t.c=pos[i][1];t.gone=false});
-  M.left=pick.length;$("mdone").style.display="none";$("mmsg").textContent=MSG;
-  mRender();mHud();
-}
-function mRender(){
-  const g=$("grid");g.querySelectorAll(".card").forEach(e=>e.remove());
-  g.style.gridTemplateColumns="repeat("+M.C+",1fr)";g.style.gridTemplateRows="repeat("+M.R+",minmax(48px,1fr))";g.style.minHeight=M.R*48+"px";
-  T.forEach(t=>{const b=document.createElement("button");b.className="card "+t.side;b.textContent=t.text;b.style.gridRow=t.r+1;b.style.gridColumn=t.c+1;b.onclick=()=>mPick(t);t.el=b;g.appendChild(b)});
-}
-function mHud(){$("mscore").textContent=M.score;$("mlvl").textContent=M.level;$("mleft").textContent=M.left;$("mwrong").textContent=M.wrong}
-function mLine(a,t){
-  const l=$("lines"),g=$("grid"),gr=g.getBoundingClientRect(),ar=a.el.getBoundingClientRect(),tr=t.el.getBoundingClientRect();
-  l.setAttribute("viewBox","0 0 "+g.clientWidth+" "+g.clientHeight);
-  l.innerHTML='<line x1="'+(ar.left+ar.width/2-gr.left)+'" y1="'+(ar.top+ar.height/2-gr.top)+'" x2="'+(tr.left+tr.width/2-gr.left)+'" y2="'+(tr.top+tr.height/2-gr.top)+'" stroke="#facc15" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
-  setTimeout(()=>{l.innerHTML=""},350);
-}
-function flash(cls,...ts){ts.forEach(t=>{t.el.classList.remove("sel");t.el.classList.add(cls);setTimeout(()=>t.el.classList.remove(cls),cls==="bad"?350:1500)})}
-function mPick(t){
-  if(!M||t.gone)return;
-  if(!M.sel){M.sel=t;t.el.classList.add("sel");return}
-  const a=M.sel;
-  if(a===t){t.el.classList.remove("sel");M.sel=null;return}
-  if(a.side===t.side){a.el.classList.remove("sel");M.sel=t;t.el.classList.add("sel");return}
-  M.sel=null;
-  if(a.key!==t.key){M.combo=0;M.wrong++;M.levelWrong++;M.score=Math.max(0,M.score-2);flash("bad",a,t);mHud();return}
-  mLine(a,t);a.gone=t.gone=true;T=T.filter(x=>x!==a&&x!==t);
-  M.combo++;M.score+=10+Math.min(M.combo-1,5)*2;M.left--;
-  [a,t].forEach(x=>{x.el.classList.remove("sel");x.el.classList.add("ok")});mHud();
-  const lv=M.level;
-  if(M.left===0)setTimeout(()=>{if(M&&M.level===lv&&M.left===0)mFinish()},500);
-}
-function mFind(){for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j];if(a.key===b.key&&a.side!==b.side)return[a,b]}return null}
-function mShuffle(){
-  if(!M||!T.length)return;
-  const pos=shuffle(T.map(t=>[t.r,t.c]));T.forEach((t,i)=>{t.r=pos[i][0];t.c=pos[i][1]});
-  M.sel=null;mRender();M.score=Math.max(0,M.score-3);mHud();
-}
-function mHint(){if(!M)return;const m=mFind();if(!m)return;M.score=Math.max(0,M.score-5);mHud();flash("hint",...m)}
-function mFinish(){
-  if(!M)return;saveBest("match",M.score);const auto=$("autoNext").checked,l=M.level;
-  $("dlvl").textContent=l;
-  $("dstat").textContent="Điểm: "+M.score+" · Nối sai ở màn này: "+M.levelWrong+(auto?" · Tự động qua màn...":"");
-  $("mdone").style.display="flex";
-  if(auto)setTimeout(()=>{if(M&&M.level===l&&$("mdone").style.display==="flex")mLevel()},1500);
-}
-function mQuit(){M=null;$("mdone").style.display="none";$("match").style.display="none";$("setup").style.display="block"}
-$("startMatch").onclick=mStart;$("mnext").onclick=mLevel;$("mskip").onclick=mLevel;$("mquit").onclick=mQuit;$("mhint").onclick=mHint;$("mshuf").onclick=mShuffle;
-
-const EXAMS=[{"id":"v1","title":"Đề 1 – Vocabulary 1 (20 câu)","items":[{"q":"Match the word with its definition: “degradation”","o":["producing good results","practical knowledge and ability","the process by which something changes to a worse condition","a measure taken to protect someone or something or to prevent something undesirable"],"a":"the process by which something changes to a worse condition","vi":"Chọn định nghĩa đúng của từ “degradation” (nghĩa: sự suy thoái)."},{"q":"Match the word with its definition: “postulate”","o":["to suggest that something might have happened or be true","to copy the way in which a particular person usually speaks and moves, usually in order to make people laugh","a measure taken to protect someone or something or to prevent something undesirable","the process by which something changes to a worse condition"],"a":"to suggest that something might have happened or be true","vi":"Chọn định nghĩa đúng của từ “postulate” (nghĩa: giả định, đặt ra)."},{"q":"Match the word with its definition: “calculus”","o":["the process by which something changes to a worse condition","the part of mathematics that deals with changing quantities, such as the speed of a falling stone or the slope of a curved line","a public meeting of a large group of people, especially supporters of a particular opinion","in a group; all together"],"a":"the part of mathematics that deals with changing quantities, such as the speed of a falling stone or the slope of a curved line","vi":"Chọn định nghĩa đúng của từ “calculus” (nghĩa: giải tích)."},{"q":"Match the word with its definition: “fruitful”","o":["producing good results","to suggest that something might have happened or be true","able to be understood; comprehensible","the process by which something changes to a worse condition"],"a":"producing good results","vi":"Chọn định nghĩa đúng của từ “fruitful” (nghĩa: có kết quả tốt)."},{"q":"Match the word with its definition: “savvy”","o":["the process by which something changes to a worse condition","in a group; all together","practical knowledge and ability","producing good results"],"a":"practical knowledge and ability","vi":"Chọn định nghĩa đúng của từ “savvy” (nghĩa: hiểu biết thực tế, sành sỏi)."},{"q":"Match the word with its definition: “mimic”","o":["to suggest that something might have happened or be true","the part of mathematics that deals with changing quantities, such as the speed of a falling stone or the slope of a curved line","to copy the way in which a particular person usually speaks and moves, usually in order to make people laugh","practical knowledge and ability"],"a":"to copy the way in which a particular person usually speaks and moves, usually in order to make people laugh","vi":"Chọn định nghĩa đúng của từ “mimic” (nghĩa: bắt chước)."},{"q":"Match the word with its definition: “safeguard”","o":["producing good results","a measure taken to protect someone or something or to prevent something undesirable","the part of mathematics that deals with changing quantities, such as the speed of a falling stone or the slope of a curved line","to suggest that something might have happened or be true"],"a":"a measure taken to protect someone or something or to prevent something undesirable","vi":"Chọn định nghĩa đúng của từ “safeguard” (nghĩa: biện pháp bảo vệ)."},{"q":"Match the word with its definition: “rally”","o":["the process by which something changes to a worse condition","able to be understood; comprehensible","producing good results","a public meeting of a large group of people, especially supporters of a particular opinion"],"a":"a public meeting of a large group of people, especially supporters of a particular opinion","vi":"Chọn định nghĩa đúng của từ “rally” (nghĩa: cuộc mít tinh, tập hợp)."},{"q":"Match the word with its definition: “intelligible”","o":["able to be understood; comprehensible","the part of mathematics that deals with changing quantities, such as the speed of a falling stone or the slope of a curved line","a public meeting of a large group of people, especially supporters of a particular opinion","to copy the way in which a particular person usually speaks and moves, usually in order to make people laugh"],"a":"able to be understood; comprehensible","vi":"Chọn định nghĩa đúng của từ “intelligible” (nghĩa: dễ hiểu)."},{"q":"Match the word with its definition: “en masse”","o":["to suggest that something might have happened or be true","a public meeting of a large group of people, especially supporters of a particular opinion","practical knowledge and ability","in a group; all together"],"a":"in a group; all together","vi":"Chọn định nghĩa đúng của từ “en masse” (nghĩa: đồng loạt, tất cả cùng nhau)."},{"q":"Mainstream economists are against……….","o":["protectionist policies","competition","retaliatory actions","free trade"],"a":"free trade","vi":"Các nhà kinh tế học chính thống phản đối ………."},{"q":"Comparative advantages are……………","o":["some advantages that are comparable","the most efficient industries of an economy","the products of the highest quality","the circumstances that are least complicated"],"a":"the most efficient industries of an economy","vi":"Lợi thế so sánh là ……"},{"q":"A countermeasure means……………..","o":["A measurement","An action against something unwanted","An action to support something","A policy"],"a":"An action against something unwanted","vi":"Countermeasure (biện pháp đối phó) nghĩa là ……"},{"q":"To …………….means to be unpleasantly brought about through ones’ action","o":["take place","Occur","Happen","Incur"],"a":"Incur","vi":"Để ……… nghĩa là gánh phải điều khó chịu do chính hành động của mình gây ra."},{"q":"The key for countries to achieve robust growth is to ………… their comparative advantages.","o":["Recognize","Use","Leverage","Promote"],"a":"Leverage","vi":"Chìa khóa để các quốc gia đạt tăng trưởng mạnh mẽ là ……… lợi thế so sánh của mình."},{"q":"A word that means to be inspired by the love for one’s country","o":["patriotic","Enthusiastic","Energetic","Passionate"],"a":"patriotic","vi":"Từ nghĩa là được truyền cảm hứng bởi tình yêu đất nước."},{"q":"A word that means “never done or seen before”","o":["Unachievable","Unbelievable","Unprecedented","Unveiled"],"a":"Unprecedented","vi":"Từ nghĩa là “chưa từng làm hay thấy trước đây”."},{"q":"Without nonmonetary…………. such as good corporate culture or good fellow workers, a job’s fruitfulness factor may decrease.","o":["Gifts","Achievements","Rewarding","enticements"],"a":"enticements","vi":"Nếu thiếu các ……… phi tiền tệ như văn hóa công ty tốt hay đồng nghiệp tốt, mức độ “đáng làm” của một công việc có thể giảm."},{"q":"The measures designed to reduce foreign products coming into a country but give an advantage to domestic firms to sell products at home or export products","o":["Tariffs","legislation","protectionist policies","enticements"],"a":"protectionist policies","vi":"Các biện pháp nhằm giảm hàng ngoại nhập nhưng tạo lợi thế cho doanh nghiệp trong nước bán hàng nội địa hoặc xuất khẩu."},{"q":"Retaliatory actions are those which are used to","o":["Balance things out","Support other things or people","Protect domestic production","Revenge"],"a":"Revenge","vi":"Hành động trả đũa là những hành động được dùng để ……"}]},{"id":"t1","title":"Vocab Trial Test Part 1 (124 câu)","items":[{"q":"Although the committee initially appeared divided over the proposed reforms, its members eventually agreed that greater fiscal ______ was necessary to prevent excessive government spending during periods of economic uncertainty.","o":["discipline","allegiance","prosperity","superiority"],"a":"discipline","vi":"Dù ban đầu ủy ban có vẻ chia rẽ về các cải cách đề xuất, các thành viên cuối cùng đã đồng ý rằng cần có kỷ luật tài khóa cao hơn để ngăn chi tiêu chính phủ quá mức trong giai đoạn kinh tế bất ổn."},{"q":"While the country's agricultural exports have expanded considerably over the past decade, its manufacturing sector remains ______ dependent on imported components and foreign technological expertise.","o":["critically","predominantly","ostensibly","analogously"],"a":"predominantly","vi":"Dù xuất khẩu nông sản của nước này đã tăng đáng kể trong thập kỷ qua, ngành sản xuất vẫn phụ thuộc chủ yếu vào linh kiện nhập khẩu và chuyên môn công nghệ nước ngoài."},{"q":"The government's ambitious stimulus package was intended to ______ an industrial sector that had suffered years of declining investment, outdated infrastructure, and increasingly intense international competition.","o":["eradicate","restrain","resuscitate","infiltrate"],"a":"resuscitate","vi":"Gói kích thích đầy tham vọng của chính phủ nhằm làm hồi sinh một ngành công nghiệp đã chịu nhiều năm đầu tư sụt giảm, cơ sở hạ tầng lạc hậu và cạnh tranh quốc tế ngày càng gay gắt."},{"q":"Despite the substantial financial incentives offered by rival corporations, the chief executive maintained her ______ to the organization whose long-term vision she had helped establish.","o":["scrutiny","ambiguity","aversion","allegiance"],"a":"allegiance","vi":"Bất chấp các ưu đãi tài chính lớn từ các tập đoàn đối thủ, vị giám đốc điều hành vẫn giữ lòng trung thành với tổ chức mà bà đã góp phần xây dựng tầm nhìn dài hạn."},{"q":"Given the potentially irreversible consequences of the proposed legislation, independent evaluation of its economic and social implications is absolutely ______ before parliamentary approval can be justified.","o":["critical","retaliatory","prospective","conventional"],"a":"critical","vi":"Do hậu quả có thể không thể đảo ngược của dự luật, việc đánh giá độc lập về tác động kinh tế – xã hội là hoàn toàn thiết yếu trước khi quốc hội có thể phê chuẩn."},{"q":"Several economists argued that the newly introduced ______, which imposed additional requirements on foreign manufacturers, would ultimately reduce consumer choice and discourage international investment.","o":["import quotas","protectionist legislations","free-trade agreements","financial sanctions"],"a":"protectionist legislations","vi":"Nhiều nhà kinh tế cho rằng các đạo luật bảo hộ mới ban hành, áp thêm yêu cầu lên nhà sản xuất nước ngoài, rốt cuộc sẽ làm giảm lựa chọn của người tiêu dùng và làm nản lòng đầu tư quốc tế."},{"q":"Although advocates of ______ emphasize the efficiency gains associated with international specialization, critics contend that unrestricted competition can undermine vulnerable domestic industries.","o":["market superiority","restrictive tariffs","free trade","import substitution"],"a":"free trade","vi":"Dù những người ủng hộ thương mại tự do nhấn mạnh hiệu quả từ chuyên môn hóa quốc tế, giới phê bình cho rằng cạnh tranh không giới hạn có thể làm suy yếu các ngành trong nước dễ tổn thương."},{"q":"Rather than attempting to manufacture every component domestically, smaller economies may achieve greater productivity by choosing to ______ industries in which they possess a comparative advantage.","o":["devolve into","rally against","opt out of","specialize in"],"a":"specialize in","vi":"Thay vì cố sản xuất mọi linh kiện trong nước, các nền kinh tế nhỏ có thể đạt năng suất cao hơn bằng cách chuyên môn hóa vào các ngành mà họ có lợi thế so sánh."},{"q":"To ______ the persistent problem of youth unemployment, policymakers must address not only the shortage of vacancies but also the structural mismatch between graduates' qualifications and employers' expectations.","o":["tackle","incur","render","enact"],"a":"tackle","vi":"Để giải quyết vấn đề thất nghiệp thanh niên kéo dài, các nhà hoạch định chính sách phải xử lý không chỉ tình trạng thiếu việc làm mà cả sự lệch pha giữa trình độ sinh viên tốt nghiệp và kỳ vọng của nhà tuyển dụng."},{"q":"It may seem ______ that imposing higher taxes on certain industries could stimulate innovation; nevertheless, carefully designed incentives can encourage firms to develop more efficient production methods.","o":["retaliatory","counterintuitive","deferential","analogous"],"a":"counterintuitive","vi":"Có vẻ phản trực giác khi việc tăng thuế một số ngành lại có thể kích thích đổi mới; tuy nhiên, các ưu đãi được thiết kế cẩn thận có thể khuyến khích doanh nghiệp phát triển phương pháp sản xuất hiệu quả hơn."},{"q":"The researchers employed a ______ analytical framework, incorporating longitudinal data, alternative model specifications, and sensitivity tests to ensure that their conclusions were not dependent on a single assumption.","o":["restrictive","prospective","robust","ostensible"],"a":"robust","vi":"Các nhà nghiên cứu dùng khung phân tích vững chắc, kết hợp dữ liệu dài hạn, nhiều dạng mô hình và kiểm định độ nhạy để bảo đảm kết luận không phụ thuộc vào một giả định duy nhất."},{"q":"By strategically investing in digital infrastructure, developing economies may be able to ______ their relatively young workforces and rapidly expanding consumer markets to attract foreign investment.","o":["attenuate","eradicate","defer","leverage"],"a":"leverage","vi":"Bằng cách đầu tư chiến lược vào hạ tầng số, các nền kinh tế đang phát triển có thể tận dụng lực lượng lao động trẻ và thị trường tiêu dùng đang mở rộng nhanh để thu hút đầu tư nước ngoài."},{"q":"The imposition of a ______ on imported agricultural products was defended as a means of protecting local farmers, although consumer organizations warned that food prices would inevitably rise.","o":["restrictive tariff","free-trade zone","market incentive","financial subsidy"],"a":"restrictive tariff","vi":"Việc áp thuế quan hạn chế lên nông sản nhập khẩu được biện hộ là để bảo vệ nông dân địa phương, dù các tổ chức người tiêu dùng cảnh báo giá thực phẩm chắc chắn sẽ tăng."},{"q":"The administration ______ assumed that reducing imports would automatically create domestic employment, overlooking the dependence of local manufacturers on competitively priced foreign materials.","o":["empirically","wrongheadedly","even-handedly","ostensibly"],"a":"wrongheadedly","vi":"Chính quyền đã giả định một cách sai lầm rằng giảm nhập khẩu sẽ tự động tạo việc làm trong nước, bỏ qua việc các nhà sản xuất địa phương phụ thuộc vào nguyên liệu nước ngoài giá cạnh tranh."},{"q":"Even carefully negotiated international agreements can ______ when political leaders fail to anticipate domestic opposition or when unexpected economic shocks undermine the assumptions on which negotiations were based.","o":["flourish","rally","go awry","have merit"],"a":"go awry","vi":"Ngay cả các hiệp định quốc tế được đàm phán kỹ cũng có thể đổ vỡ khi lãnh đạo không lường trước sự phản đối trong nước hoặc khi cú sốc kinh tế bất ngờ làm lung lay các giả định nền tảng."},{"q":"Faced with rising production costs and limited access to overseas markets, several manufacturers decided to ______ relocating their operations rather than continuing to absorb substantial financial losses.","o":["ward off","devolve into","rally against","opt for"],"a":"opt for","vi":"Đối mặt với chi phí sản xuất tăng và khả năng tiếp cận thị trường nước ngoài hạn chế, một số nhà sản xuất quyết định chọn việc di dời hoạt động thay vì tiếp tục gánh chịu thua lỗ lớn."},{"q":"Although the proposed ______ was presented as a temporary response to unfair foreign competition, trade specialists warned that it could provoke reciprocal restrictions and damage long-standing commercial relationships.","o":["protectionist measure","financial prosperity","opportunity cost","market superiority"],"a":"protectionist measure","vi":"Dù biện pháp bảo hộ được đưa ra như phản ứng tạm thời trước cạnh tranh nước ngoài không công bằng, các chuyên gia thương mại cảnh báo nó có thể kích động hạn chế đáp trả và làm tổn hại quan hệ thương mại lâu năm."},{"q":"Under the newly established ______, the government would permit only a fixed quantity of imported steel each year, regardless of how much domestic demand exceeded local production.","o":["restrictive tariff","import quota","retaliatory sanction","trade surplus"],"a":"import quota","vi":"Theo hạn ngạch nhập khẩu mới, chính phủ chỉ cho phép một lượng thép nhập cố định mỗi năm, bất kể nhu cầu trong nước vượt sản lượng địa phương bao nhiêu."},{"q":"The country's sustained ______ was attributed not merely to abundant natural resources but also to decades of investment in education, institutional stability, and technological development.","o":["market superiority","commercial allegiance","financial prosperity","economic retaliation"],"a":"financial prosperity","vi":"Sự thịnh vượng tài chính bền vững của quốc gia được cho là nhờ không chỉ tài nguyên dồi dào mà còn nhờ hàng thập kỷ đầu tư vào giáo dục, ổn định thể chế và phát triển công nghệ."},{"q":"Although the corporation enjoyed temporary ______ in several regional industries, analysts cautioned that its competitive advantage could disappear if emerging rivals introduced more efficient technologies.","o":["financial prosperity","regulatory protection","trade allegiance","market superiority"],"a":"market superiority","vi":"Dù tập đoàn tạm thời có ưu thế thị trường trong một số ngành khu vực, các nhà phân tích cảnh báo lợi thế cạnh tranh có thể biến mất nếu đối thủ mới đưa ra công nghệ hiệu quả hơn."},{"q":"The neighboring government threatened ______ action after its exports were subjected to discriminatory tariffs, raising concerns that the dispute could escalate into a prolonged trade war.","o":["retaliatory","prospective","deferential","even-handed"],"a":"retaliatory"},{"q":"In response to the proposed cuts in public education funding, student organizations attempted to ______ support from universities, professional associations, and community groups across the country.","o":["infiltrate","rally","sterilize","attenuate"],"a":"rally"},{"q":"An economically ______ investor recognizes that short-term fluctuations do not necessarily indicate fundamental changes in a company's value and therefore avoids making decisions based solely on market sentiment.","o":["deplorable","ostensible","savvy","restrictive"],"a":"savvy"},{"q":"When deciding whether to subsidize an inefficient domestic industry, policymakers must consider the ______ of allocating public funds to that sector rather than investing in healthcare, infrastructure, or education.","o":["market superiority","financial prosperity","trade retaliation","opportunity cost"],"a":"opportunity cost"},{"q":"Businesses that disregard environmental regulations may ______ substantial legal liabilities, particularly when their activities cause long-term ecological damage or expose surrounding communities to hazardous substances.","o":["incur","elicit","enact","rally"],"a":"incur"},{"q":"Before approving the merger, regulators examined its likely effects on ______ consumers, existing competitors, and smaller firms that might otherwise struggle to enter the market.","o":["retaliatory","prospective","analogous","deferential"],"a":"prospective"},{"q":"The proliferation of digital trading platforms has created ______ opportunities for smaller enterprises, although many still lack the technical expertise required to compete effectively in international markets.","o":["restrictive","conventional","innumerable","stationary"],"a":"innumerable"},{"q":"The economic difficulties confronting the two countries were broadly ______, since both depended heavily on commodity exports and had experienced substantial reductions in foreign investment.","o":["prospective","ostensible","retaliatory","analogous"],"a":"analogous"},{"q":"The reform was ______ intended to promote fair competition, yet critics argued that several provisions disproportionately benefited politically influential corporations.","o":["ostensibly","empirically","ruthlessly","predominantly"],"a":"ostensibly"},{"q":"Without effective institutional safeguards, an initially constructive debate over trade policy may ______ a confrontation dominated by nationalist rhetoric and competing accusations of economic betrayal.","o":["specialize in","devolve into","ward off","opt for"],"a":"devolve into"},{"q":"Although the temporary disruption was initially dismissed as a minor administrative ______, subsequent investigations revealed systemic weaknesses in the country's customs-processing infrastructure.","o":["doctrine","sanction","hiccup","quota"],"a":"hiccup"},{"q":"The international community imposed economic ______ on the regime after repeated diplomatic negotiations failed to secure compliance with previously agreed human-rights obligations.","o":["incentives","allegiances","tariffs","sanctions"],"a":"sanctions"},{"q":"Before the proposed environmental regulations could take effect, parliament had to ______ legislation establishing enforceable emission standards and clearly defined penalties for noncompliance.","o":["enact","incur","elicit","render"],"a":"enact"},{"q":"The commission's credibility depended on its ability to conduct an ______ investigation, ensuring that evidence from government agencies, private corporations, and independent researchers received equally rigorous consideration.","o":["ethnocentric","even-handed","deferential","retaliatory"],"a":"even-handed"},{"q":"During the development of a vaccine, scientists must identify which ______ is most likely to stimulate a protective immune response without exposing recipients to unnecessary biological risks.","o":["pathogen","antibody","antigen","symptom"],"a":"antigen"},{"q":"When the immune system encounters a previously recognized infectious agent, specialized cells can rapidly produce an ______ capable of binding to a corresponding molecular target.","o":["antigen","pathogen","toxin","antibody"],"a":"antibody"},{"q":"A microorganism that causes disease in its host is classified as a ______, although its capacity to produce serious illness depends on numerous biological and environmental factors.","o":["pathogen","pollutant","particulate","antigen"],"a":"pathogen"},{"q":"Public-health authorities encouraged vulnerable populations to adopt preventive measures that could help ______ respiratory infections during the unusually severe winter season.","o":["trigger","ward off","elicit","infiltrate"],"a":"ward off"},{"q":"Exposure to certain environmental substances can ______ an inflammatory response in genetically susceptible individuals, even when the same substances produce no noticeable effects in others.","o":["sterilize","attenuate","trigger","eradicate"],"a":"trigger"},{"q":"Unlike a vaccine designed to stimulate immunity without causing the target illness, uncontrolled exposure to the infectious agent may result in ______, potentially producing severe complications.","o":["an attenuated antigen","a nonreplicating pathogen","a lifelong antibody","the bona fide disease"],"a":"the bona fide disease"},{"q":"Some vaccines contain an ______ form of a microorganism that has been weakened sufficiently to reduce its disease-causing capacity while retaining the ability to stimulate an immune response.","o":["attenuated","contagious","retaliatory","conventional"],"a":"attenuated"},{"q":"Public-health campaigns sought to ______ children against preventable infections before the beginning of the school year, particularly in communities where vaccination coverage had declined.","o":["infiltrate","inoculate","penetrate","diffuse"],"a":"inoculate"},{"q":"Although a vaccine cannot guarantee complete protection in every individual, widespread immunization can ______ entire populations less vulnerable to severe outbreaks by reducing transmission and disease burden.","o":["administer","mutate","render","elicit"],"a":"render"},{"q":"Certain immunizations can provide ______, whereas others require periodic booster doses because protective immune responses may diminish over time.","o":["temporary inflammation","an acute infection","passive resistance","lifelong immunity"],"a":"lifelong immunity"},{"q":"Only appropriately trained healthcare personnel should ______ injectable vaccines, following established procedures for dosage, storage, patient identification, and post-vaccination monitoring.","o":["administer","cultivate","penetrate","absorb"],"a":"administer"},{"q":"RNA viruses may ______ as they replicate, generating genetic variations that sometimes affect transmissibility, immune recognition, or the effectiveness of existing preventive interventions.","o":["sterilize","mutate","inoculate","eliminate"],"a":"mutate"},{"q":"Because fever is a ______ shared by numerous infectious and noninfectious conditions, clinicians must consider additional evidence before identifying the underlying cause of an illness.","o":["pathogen","vaccine","symptom","malady"],"a":"symptom"},{"q":"Although some patients experience anxiety at the sight of a medical ______, clinicians can often reduce discomfort by explaining the procedure and employing appropriate pain-management techniques.","o":["antigen","antibody","particulate","needle"],"a":"needle"},{"q":"For individuals who have previously experienced medical ______, even routine clinical procedures may provoke intense distress, making sensitive communication and patient-centered care particularly important.","o":["trauma","allegiance","immunity","paralysis"],"a":"trauma"},{"q":"Large epidemiological studies have found no credible evidence that routine childhood vaccination causes ______, despite the persistence of misleading claims in some public discussions.","o":["polio","autism","epidemic","paralysis"],"a":"autism"},{"q":"Following the detection of several epidemiologically linked cases, health authorities investigated the ______ to determine its source, identify affected communities, and implement appropriate containment measures.","o":["symptom","mutation","outbreak","antigen"],"a":"outbreak"},{"q":"Because measles is highly ______, even a relatively small decline in population immunity can increase the risk of transmission in schools and other densely populated environments.","o":["attenuated","nonreplicating","sterilized","contagious"],"a":"contagious"},{"q":"Before widespread vaccination campaigns dramatically reduced its global incidence, ______ caused devastating outbreaks that sometimes resulted in permanent disability among infected children.","o":["polio","autism","influenza","asthma"],"a":"polio"},{"q":"The rapid spread of the infection across several provinces prompted officials to declare an ______ and mobilize additional medical personnel, diagnostic facilities, and emergency supplies.","o":["antibody","epidemic","inoculation","antigen"],"a":"epidemic"},{"q":"In severe cases, damage to the nervous system may result in partial or complete ______, preventing affected individuals from voluntarily moving particular muscles.","o":["trauma","mutation","paralysis","immunity"],"a":"paralysis"},{"q":"International health organizations have worked for decades to ______ certain vaccine-preventable diseases, although political instability and unequal access to healthcare have complicated these efforts.","o":["attenuate","infiltrate","sterilize","eradicate"],"a":"eradicate"},{"q":"Some microorganisms can ______ host tissues by exploiting weaknesses in physical barriers or evading immune defenses, thereby establishing infections that may be difficult to eliminate.","o":["infiltrate","administer","diffuse","inoculate"],"a":"infiltrate"},{"q":"To minimize the risk of contamination during surgical procedures, medical instruments must be thoroughly cleaned and then ______ using validated methods appropriate to their materials and intended use.","o":["mutated","sterilized","attenuated","inoculated"],"a":"sterilized"},{"q":"An effective vaccine should ______ an immune response strong enough to provide meaningful protection without producing an unacceptable level of adverse reactions.","o":["render","infiltrate","elicit","administer"],"a":"elicit"},{"q":"Historically, communities lacking reliable sanitation and medical services were especially vulnerable to infectious ______ that spread rapidly through overcrowded settlements.","o":["antigens","antibodies","symptoms","maladies"],"a":"maladies"},{"q":"Certain vaccine formulations use ______ particles that cannot reproduce within host cells, thereby avoiding the risks associated with replication-competent infectious agents.","o":["nonreplicating","contagious","mutating","infiltrating"],"a":"nonreplicating"},{"q":"Although mild fatigue and temporary discomfort were reported by some participants, the experimental treatment was generally ______, with no serious safety concerns identified during the observation period.","o":["lifelong","well tolerated","highly contagious","genetically attenuated"],"a":"well tolerated"},{"q":"Researchers cannot always ______ the precise evolutionary trajectory of an emerging virus, particularly when its transmission patterns are influenced by unpredictable human behavior and environmental conditions.","o":["administer","render","foresee","sterilize"],"a":"foresee"},{"q":"To improve the efficiency of diagnostic services, hospitals increasingly ______ automated laboratory systems that can process large numbers of samples while reducing the likelihood of routine human error.","o":["inoculate","attenuate","elicit","utilize"],"a":"utilize"},{"q":"Human beings possess an ______ to recognize patterns in their surroundings, although the development of sophisticated analytical reasoning also depends heavily on education and experience.","o":["inherent ability","opportunity cost","market superiority","institutional allegiance"],"a":"inherent ability"},{"q":"Students who consistently engage with challenging texts, seek constructive feedback, and reflect critically on their errors are more likely to ______ their analytical and argumentative skills over time.","o":["enact","hone","render","devolve"],"a":"hone"},{"q":"The university emphasized that its graduates should become not only technically competent specialists but also ______ thinkers capable of questioning assumptions and evaluating conflicting evidence.","o":["retaliatory","deferential","intellectual","stationary"],"a":"intellectual"},{"q":"The implications of artificial intelligence extend far ______ routine automation, raising profound questions about professional identity, institutional accountability, and the distribution of economic opportunity.","o":["within","against","beneath","beyond"],"a":"beyond"},{"q":"A comprehensive account of educational inequality must ______ differences in family income, institutional resources, geographical location, and access to digital technologies.","o":["encompass","attenuate","inoculate","defer"],"a":"encompass"},{"q":"Although online learning has expanded educational access, students living in ______ communities may still face substantial barriers when reliable internet connections and suitable learning facilities are unavailable.","o":["ethnocentric","spatially constrained","even-handed","prospective"],"a":"spatially constrained"},{"q":"The widespread adoption of generative artificial intelligence may ______ a new era of personalized education, provided that institutions address concerns about reliability, privacy, and academic integrity.","o":["devolve into","ward off","usher in","opt for"],"a":"usher in"},{"q":"Critics argued that the corporation had pursued market dominance ______, eliminating smaller competitors through aggressive pricing strategies without adequately considering the social consequences.","o":["empirically","ostensibly","deferentially","ruthlessly"],"a":"ruthlessly"},{"q":"Although intellectual humility is often regarded as a scholarly ______, it requires researchers to acknowledge the limitations of their evidence even when doing so weakens their preferred conclusions.","o":["virtue","doctrine","hallmark","ambiguity"],"a":"virtue"},{"q":"Rather than developing an entirely new conceptual framework, the authors sought to integrate several ______ theories that had previously been applied independently to the same educational phenomenon.","o":["prospective","extant","retaliatory","deplorable"],"a":"extant"},{"q":"An ______ interpretation of world history may privilege the experiences and achievements of one cultural group while marginalizing equally significant contributions from other societies.","o":["even-handed","contemporary","ethnocentric","empirical"],"a":"ethnocentric"},{"q":"The benefits of the new educational technology may have been ______ in promotional materials, particularly because the available studies relied on small samples and lacked appropriate comparison groups.","o":["encompassed","cultivated","hypothesized","overstated"],"a":"overstated"},{"q":"Academic creativity is more likely to ______ in environments where intellectual disagreement is welcomed and researchers have sufficient freedom to pursue unconventional questions.","o":["flourish","wither","devolve","mutate"],"a":"flourish"},{"q":"Rather than treating technological progress as an end in itself, policymakers should ______ a future in which innovation contributes to social inclusion, environmental sustainability, and human well-being.","o":["enact","envision","infiltrate","incur"],"a":"envision"},{"q":"Many ______ educational debates concern the extent to which universities should prioritize employability, disciplinary knowledge, civic responsibility, and the cultivation of independent thought.","o":["extant","retaliatory","contemporary","analogous"],"a":"contemporary"},{"q":"On the basis of preliminary observations, the researchers ______ that students receiving formative feedback would demonstrate greater persistence, although the proposition required systematic empirical testing.","o":["enact","render","cultivate","hypothesize"],"a":"hypothesize"},{"q":"The philosopher rejected the prevailing ______ that intellectual authority should be accepted unquestioningly, arguing instead that rational inquiry depends on the freedom to challenge established beliefs.","o":["doctrine","hallmark","virtue","ambiguity"],"a":"doctrine"},{"q":"Advocates of public education have long argued that its ultimate purpose should include the ______ of society rather than merely the preparation of individuals for participation in the labor market.","o":["manipulation","betterment","allegiance","scrutiny"],"a":"betterment"},{"q":"The lecturer attempted to ______ the discussion with references to classical philosophy, contemporary political theory, and recent developments in cognitive science, although some students found the resulting argument difficult to follow.","o":["cultivate","encompass","pepper","render"],"a":"pepper"},{"q":"Rather than presenting opposing theories as mutually exclusive, the scholar employed a ______ approach in which apparent contradictions became starting points for deeper conceptual analysis.","o":["deferential","ethnocentric","stationary","dialectic"],"a":"dialectic"},{"q":"The policy document's persistent ______ concerning the definition of academic misconduct created uncertainty among lecturers responsible for applying the new disciplinary procedures.","o":["ambiguity","allegiance","virtue","doctrine"],"a":"ambiguity"},{"q":"Few nineteenth-century thinkers could have ______ the extent to which digital communication would transform scientific collaboration, political participation, and everyday social relationships.","o":["enacted","conceived","elicited","administered"],"a":"conceived"},{"q":"The selective presentation of statistical evidence amounted to a deliberate ______ of public opinion, since important limitations were concealed while favorable results were repeatedly emphasized.","o":["betterment","cultivation","manipulation","scrutiny"],"a":"manipulation"},{"q":"The negotiations were handled so ______ that several previously cooperative stakeholders withdrew their support, citing the officials' inability to acknowledge legitimate concerns.","o":["even-handedly","empirically","ostensibly","unskillfully"],"a":"unskillfully"},{"q":"Although the philosopher's earliest ______ defended his ideas with considerable enthusiasm, later generations increasingly questioned whether those principles could accommodate changing social conditions.","o":["disciples","culprits","prospects","pollutants"],"a":"disciples"},{"q":"Universities should seek to ______ intellectual curiosity through inquiry-based learning rather than rewarding students exclusively for memorizing established interpretations.","o":["infiltrate","cultivate","sterilize","attenuate"],"a":"cultivate"},{"q":"The ______ assumption that standardized examinations provide an objective measure of educational achievement has been challenged by researchers investigating socioeconomic and cultural influences on test performance.","o":["analogous","retaliatory","prevailing","prospective"],"a":"prevailing"},{"q":"The capacity to evaluate competing explanations, recognize methodological weaknesses, and revise conclusions in response to new evidence is widely regarded as a ______ of rigorous scholarship.","o":["doctrine","manipulation","sanction","hallmark"],"a":"hallmark"},{"q":"Although the research team initially adopted a purely quantitative ______, the complexity of participants' experiences eventually prompted the inclusion of qualitative interviews.","o":["approach","allegiance","virtue","outbreak"],"a":"approach"},{"q":"The junior researchers remained excessively ______ toward their supervisor, rarely challenging questionable interpretations even when contradictory evidence emerged during the analysis.","o":["ethnocentric","deferential","retaliatory","stringent"],"a":"deferential"},{"q":"Prolonged exposure to airborne irritants can damage the ______, impairing the body's ability to exchange gases efficiently and increasing vulnerability to chronic pulmonary conditions.","o":["cardiovascular system","immune response","respiratory system","nervous tissue"],"a":"respiratory system"},{"q":"Industrial facilities that release a hazardous ______ into the surrounding atmosphere may pose serious health risks, particularly when emissions accumulate in densely populated urban areas.","o":["antibody","antigen","pathogen","pollutant"],"a":"pollutant"},{"q":"Scientists distinguish gaseous contaminants from ______ matter, which consists of microscopic solid particles or liquid droplets suspended in the air.","o":["particulate","respiratory","vehicular","stationary"],"a":"particulate"},{"q":"Ultrafine airborne particles may ______ deep into the lungs, where some can cross biological barriers or provoke inflammatory responses that affect other organs.","o":["diffuse","penetrate","sterilize","render"],"a":"penetrate"},{"q":"Once released into the atmosphere, certain gaseous substances can ______ through the surrounding air, although their eventual concentrations depend on wind patterns, temperature, and atmospheric stability.","o":["infiltrate","aggregate","diffuse","eliminate"],"a":"diffuse"},{"q":"Epidemiological research has linked long-term exposure to fine particulate pollution with adverse effects on the ______, including an elevated risk of heart disease and stroke.","o":["respiratory system","digestive tract","immune system","cardiovascular system"],"a":"cardiovascular system"},{"q":"The incomplete ______ of fossil fuels can release carbon monoxide and other harmful substances, especially when engines or industrial furnaces operate inefficiently.","o":["combustion","filtration","diffusion","sterilization"],"a":"combustion"},{"q":"Although electric vehicles produce no tailpipe emissions during operation, conventional engines release ______ gases that may contain nitrogen oxides, carbon monoxide, and other pollutants.","o":["stationary","exhaust","prospective","attenuated"],"a":"exhaust"},{"q":"Urban planners have proposed congestion charges and expanded public transportation networks as potential strategies for reducing ______ in densely populated metropolitan districts.","o":["industrial sanitation","particulate filtration","vehicular pollution","biological contamination"],"a":"vehicular pollution"},{"q":"Children exposed to elevated concentrations of airborne allergens and traffic-related pollutants may experience more frequent episodes of ______, particularly when their underlying respiratory condition is poorly controlled.","o":["polio","autism","paralysis","asthma"],"a":"asthma"},{"q":"Although replacing outdated industrial equipment may substantially reduce emissions, it is rarely possible to ______ all forms of atmospheric pollution without broader changes in energy production and consumption.","o":["eliminate","absorb","diffuse","penetrate"],"a":"eliminate"},{"q":"Unlike emissions from moving vehicles, pollution from a ______ source originates at a fixed location, such as a power station, manufacturing facility, or industrial boiler.","o":["vehicular","stationary","diffuse","prospective"],"a":"stationary"},{"q":"The environmental impact assessment came under intense public ______ after independent scientists discovered that several potentially significant sources of contamination had been excluded from the analysis.","o":["allegiance","prosperity","scrutiny","immunity"],"a":"scrutiny"},{"q":"The ______ of inexpensive air-quality sensors has enabled community organizations to monitor local pollution patterns, although questions remain about the accuracy of some commercially available devices.","o":["outbreak","doctrine","sanction","advent"],"a":"advent"},{"q":"Although the proposed intervention would require substantial initial expenditure, the argument that preventive environmental investment is less costly than treating pollution-related illnesses may ______.","o":["have merit","go awry","devolve into","ward off"],"a":"have merit"},{"q":"Investigators described the factory's repeated discharge of untreated chemical waste as ______, particularly because management had ignored numerous warnings about the consequences for nearby residents.","o":["conventional","deplorable","scalable","prospective"],"a":"deplorable"},{"q":"Certain porous materials can ______ airborne contaminants onto their surfaces, making them potentially useful in filtration systems designed to improve indoor air quality.","o":["elicit","mutate","absorb","administer"],"a":"absorb"},{"q":"A genuinely ______ urban development strategy must balance economic growth with resource conservation, social equity, and the long-term health of surrounding ecosystems.","o":["retaliatory","deferential","restrictive","sustainable"],"a":"sustainable"},{"q":"Although several industrial facilities contributed to deteriorating air quality, investigators identified diesel-powered vehicles as the principal ______ behind the unusually high concentrations of nitrogen dioxide.","o":["culprits","disciples","antigens","prospects"],"a":"culprits"},{"q":"The government introduced ______ emissions standards that required manufacturers to adopt cleaner technologies and demonstrate compliance through independent environmental testing.","o":["ostensible","stringent","analogous","deferential"],"a":"stringent"},{"q":"Without adequate water and nutrients, vegetation surrounding the contaminated site began to ______, raising concerns that prolonged exposure to toxic substances had damaged the local ecosystem.","o":["flourish","mutate","wither","diffuse"],"a":"wither"},{"q":"The development of affordable low-emission technologies represented a significant ______ toward reducing the environmental impact of urban transportation, although further investment remained necessary.","o":["hiccup","sanction","doctrine","stride"],"a":"stride"},{"q":"Because exposure to air pollution depends on cumulative conditions across neighborhoods and seasons, the researchers calculated an ______ measure rather than relying on readings from a single monitoring station.","o":["aggregate","attenuated","ethnocentric","retaliatory"],"a":"aggregate"},{"q":"Unlike larger particles that are often trapped in the upper respiratory tract, ______ can penetrate deeply into the lungs and may contribute to systemic inflammation.","o":["vehicular exhaust","fine particulate","industrial combustion","stationary pollution"],"a":"fine particulate"},{"q":"For decades, the rapidly industrializing region had been ______ by severe smog episodes, inadequate emissions monitoring, and limited enforcement of environmental regulations.","o":["rendered","cultivated","plagued","inoculated"],"a":"plagued"},{"q":"Advanced membrane ______ can remove certain contaminants from industrial wastewater, although operational costs and maintenance requirements may limit its adoption in resource-constrained settings.","o":["combustion","diffusion","penetration","filtration"],"a":"filtration"},{"q":"Although ______ air-purification technologies remain widely used, researchers are exploring alternative materials that may provide comparable performance with lower energy consumption.","o":["conventional","empirical","retaliatory","prospective"],"a":"conventional"},{"q":"For a laboratory innovation to have a meaningful environmental impact, it must be ______, allowing production and deployment to expand without disproportionate increases in cost or technical complexity.","o":["stationary","scalable","ethnocentric","attenuated"],"a":"scalable"},{"q":"Despite promising preliminary results, the technology's commercial ______ remains uncertain because its long-term durability and performance under real-world operating conditions have not yet been established.","o":["allegiance","doctrine","potential","sanction"],"a":"potential"},{"q":"Rather than relying exclusively on theoretical predictions, the research team ______ evaluated the intervention using field measurements collected before and after implementation.","o":["ostensibly","ruthlessly","wrongheadedly","empirically"],"a":"empirically"}]}];
-const GL={};"discipline:kỷ luật;allegiance:lòng trung thành;prosperity:sự thịnh vượng;superiority:sự vượt trội;critically:nghiêm trọng;predominantly:chủ yếu;ostensibly:bề ngoài, có vẻ như;analogously:tương tự;eradicate:xóa sổ;restrain:kiềm chế;resuscitate:làm hồi sinh;infiltrate:xâm nhập;scrutiny:sự xem xét kỹ;ambiguity:sự mơ hồ;aversion:sự ác cảm;critical:thiết yếu;retaliatory:mang tính trả đũa;prospective:tiềm năng, sắp tới;conventional:thông thường;import quotas:hạn ngạch nhập khẩu;import quota:hạn ngạch nhập khẩu;protectionist legislations:luật bảo hộ;protectionist measure:biện pháp bảo hộ;free-trade agreements:hiệp định thương mại tự do;financial sanctions:trừng phạt tài chính;free trade:thương mại tự do;restrictive tariffs:thuế quan hạn chế;restrictive tariff:thuế quan hạn chế;specialize in:chuyên về;tackle:giải quyết;incur:gánh chịu;render:làm cho;enact:ban hành;counterintuitive:phản trực giác;deferential:kính cẩn;robust:vững chắc;restrictive:hạn chế;leverage:tận dụng;attenuate:làm yếu đi;defer:trì hoãn;wrongheadedly:sai lầm;empirically:dựa trên thực nghiệm;even-handedly:công bằng;go awry:đổ vỡ, chệch hướng;flourish:phát triển mạnh;rally:tập hợp, vận động;have merit:có giá trị;ward off:ngăn chặn;devolve into:sa sút thành;opt for:chọn;rally against:tập hợp chống lại;opt out of:rút khỏi;opportunity cost:chi phí cơ hội;savvy:sành sỏi;innumerable:vô số;stationary:cố định;hiccup:trục trặc nhỏ;doctrine:học thuyết;sanction:lệnh trừng phạt;sanctions:các lệnh trừng phạt;quota:hạn ngạch;even-handed:công bằng;ethnocentric:vị chủng;antigen:kháng nguyên;antibody:kháng thể;pathogen:mầm bệnh;trigger:kích hoạt;elicit:khơi gợi;sterilize:khử trùng;pollutant:chất gây ô nhiễm;particulate:hạt vật chất;attenuated:đã làm yếu;contagious:dễ lây;inoculate:tiêm chủng;mutate:đột biến;symptom:triệu chứng;malady:bệnh tật;needle:kim tiêm;trauma:chấn thương;polio:bại liệt;autism:tự kỷ;asthma:hen suyễn;epidemic:dịch bệnh;outbreak:đợt bùng phát;paralysis:chứng liệt;immunity:miễn dịch;administer:tiêm, thực hiện;foresee:lường trước;utilize:sử dụng;hone:mài giũa;intellectual:thuộc trí tuệ;beyond:vượt ra ngoài;encompass:bao gồm;usher in:mở ra;ruthlessly:tàn nhẫn;virtue:đức tính;hallmark:dấu hiệu đặc trưng;extant:hiện còn;overstated:bị thổi phồng;envision:hình dung;contemporary:đương đại;hypothesize:đưa ra giả thuyết;betterment:sự cải thiện;manipulation:sự thao túng;pepper:rắc, điểm xuyết;dialectic:biện chứng;conceived:hình dung ra;unskillfully:vụng về;disciples:môn đồ;cultivate:nuôi dưỡng;prevailing:phổ biến;approach:cách tiếp cận;respiratory system:hệ hô hấp;cardiovascular system:hệ tim mạch;penetrate:thâm nhập;diffuse:lan tỏa;combustion:sự đốt cháy;exhaust:khí thải;vehicular pollution:ô nhiễm xe cộ;eliminate:loại bỏ;advent:sự xuất hiện;deplorable:đáng lên án;absorb:hấp thụ;sustainable:bền vững;culprits:thủ phạm;stringent:nghiêm ngặt;wither:héo úa;stride:bước tiến;aggregate:tổng hợp;fine particulate:hạt bụi mịn;plagued:bị hành hạ;filtration:sự lọc;scalable:mở rộng được;potential:tiềm năng;unachievable:không thể đạt được;unprecedented:chưa từng có;patriotic:yêu nước;enticements:sự khuyến khích;tariffs:thuế quan;protectionist policies:chính sách bảo hộ;legislation:luật pháp".split(";").forEach(x=>{const i=x.indexOf(":");GL[x.slice(0,i)]=x.slice(i+1)});
-
-[
-  "Chính phủ nước láng giềng đe dọa có hành động trả đũa sau khi hàng xuất khẩu của họ bị áp thuế phân biệt đối xử, làm dấy lên lo ngại rằng tranh chấp có thể leo thang thành một cuộc chiến thương mại kéo dài.",
-  "Để phản ứng lại đề xuất cắt giảm ngân sách giáo dục công, các tổ chức sinh viên đã cố gắng vận động sự ủng hộ từ các trường đại học, hiệp hội nghề nghiệp và nhóm cộng đồng trên khắp cả nước.",
-  "Một nhà đầu tư am hiểu kinh tế nhận ra rằng những biến động ngắn hạn không nhất thiết phản ánh sự thay đổi cơ bản trong giá trị của công ty và do đó tránh đưa ra quyết định chỉ dựa trên tâm lý thị trường.",
-  "Khi quyết định có nên trợ cấp cho một ngành công nghiệp nội địa kém hiệu quả hay không, các nhà hoạch định chính sách phải cân nhắc chi phí cơ hội của việc phân bổ ngân sách công cho ngành đó thay vì đầu tư vào y tế, hạ tầng hay giáo dục.",
-  "Các doanh nghiệp phớt lờ quy định môi trường có thể gánh chịu trách nhiệm pháp lý đáng kể, đặc biệt khi hoạt động của họ gây tổn hại sinh thái lâu dài hoặc khiến các cộng đồng lân cận tiếp xúc với chất độc hại.",
-  "Trước khi phê duyệt thương vụ sáp nhập, cơ quan quản lý đã xem xét tác động tiềm tàng của nó đối với người tiêu dùng tương lai, các đối thủ hiện tại và những doanh nghiệp nhỏ có thể gặp khó khăn khi gia nhập thị trường.",
-  "Sự phát triển nhanh chóng của các nền tảng giao dịch số đã tạo ra vô số cơ hội cho các doanh nghiệp nhỏ hơn, dù nhiều doanh nghiệp vẫn thiếu chuyên môn kỹ thuật cần thiết để cạnh tranh hiệu quả trên thị trường quốc tế.",
-  "Những khó khăn kinh tế mà hai quốc gia đang đối mặt nhìn chung tương tự nhau, vì cả hai đều phụ thuộc nặng nề vào xuất khẩu hàng hóa cơ bản và đều chứng kiến sự sụt giảm đáng kể nguồn vốn đầu tư nước ngoài.",
-  "Cuộc cải cách bề ngoài nhằm thúc đẩy cạnh tranh công bằng, nhưng giới phê bình cho rằng một số điều khoản lại mang lợi ích quá mức cho các tập đoàn có ảnh hưởng chính trị.",
-  "Nếu thiếu các cơ chế bảo vệ thể chế hiệu quả, một cuộc tranh luận ban đầu mang tính xây dựng về chính sách thương mại có thể sa sút thành cuộc đối đầu bị chi phối bởi luận điệu dân tộc chủ nghĩa và những cáo buộc qua lại về sự phản bội kinh tế.",
-  "Dù sự gián đoạn tạm thời ban đầu bị xem nhẹ như một trục trặc hành chính nhỏ, các cuộc điều tra sau đó đã phơi bày những điểm yếu mang tính hệ thống trong hạ tầng xử lý hải quan của quốc gia.",
-  "Cộng đồng quốc tế đã áp đặt các lệnh trừng phạt kinh tế lên chế độ này sau khi nhiều cuộc đàm phán ngoại giao liên tiếp không đạt được sự tuân thủ đối với các nghĩa vụ nhân quyền đã thỏa thuận trước đó.",
-  "Trước khi các quy định môi trường đề xuất có thể có hiệu lực, quốc hội phải ban hành luật thiết lập các tiêu chuẩn khí thải có tính cưỡng chế và các hình phạt rõ ràng cho hành vi không tuân thủ.",
-  "Uy tín của ủy ban phụ thuộc vào khả năng tiến hành một cuộc điều tra công tâm, bảo đảm rằng bằng chứng từ cơ quan chính phủ, tập đoàn tư nhân và nhà nghiên cứu độc lập đều được xem xét nghiêm ngặt như nhau.",
-  "Trong quá trình phát triển vắc-xin, các nhà khoa học phải xác định kháng nguyên nào có khả năng cao nhất kích thích phản ứng miễn dịch bảo vệ mà không khiến người được tiêm gặp rủi ro sinh học không cần thiết.",
-  "Khi hệ miễn dịch gặp lại một tác nhân gây nhiễm đã nhận diện trước đó, các tế bào chuyên biệt có thể nhanh chóng tạo ra kháng thể có khả năng gắn vào mục tiêu phân tử tương ứng.",
-  "Một vi sinh vật gây bệnh cho vật chủ được phân loại là mầm bệnh, dù khả năng gây bệnh nặng của nó phụ thuộc vào nhiều yếu tố sinh học và môi trường.",
-  "Cơ quan y tế công cộng khuyến khích các nhóm dân số dễ tổn thương áp dụng những biện pháp phòng ngừa có thể giúp ngăn chặn các bệnh nhiễm trùng đường hô hấp trong mùa đông khắc nghiệt bất thường.",
-  "Việc tiếp xúc với một số chất trong môi trường có thể kích hoạt phản ứng viêm ở những cá nhân dễ nhạy cảm về mặt di truyền, ngay cả khi chính những chất đó không gây ra tác động đáng kể ở người khác.",
-  "Không giống vắc-xin được thiết kế để kích thích miễn dịch mà không gây ra căn bệnh mục tiêu, việc tiếp xúc không kiểm soát với tác nhân gây nhiễm có thể dẫn đến căn bệnh thực sự, có khả năng gây biến chứng nặng.",
-  "Một số loại vắc-xin chứa dạng vi sinh vật đã được làm yếu đủ mức để giảm khả năng gây bệnh nhưng vẫn giữ được khả năng kích thích phản ứng miễn dịch.",
-  "Các chiến dịch y tế công cộng nhằm tiêm chủng cho trẻ em phòng các bệnh nhiễm trùng có thể ngăn ngừa được trước khi năm học bắt đầu, đặc biệt ở những cộng đồng nơi tỷ lệ bao phủ vắc-xin đã sụt giảm.",
-  "Dù vắc-xin không thể bảo đảm bảo vệ hoàn toàn cho từng cá nhân, việc tiêm chủng rộng rãi có thể làm cho toàn bộ cộng đồng ít dễ tổn thương hơn trước các đợt bùng phát nghiêm trọng nhờ giảm lây truyền và gánh nặng bệnh tật.",
-  "Một số loại tiêm chủng có thể mang lại miễn dịch suốt đời, trong khi những loại khác cần tiêm nhắc định kỳ vì phản ứng miễn dịch bảo vệ có thể suy giảm theo thời gian.",
-  "Chỉ nhân viên y tế được đào tạo phù hợp mới nên thực hiện tiêm vắc-xin dạng tiêm, tuân thủ các quy trình đã thiết lập về liều lượng, bảo quản, nhận diện bệnh nhân và theo dõi sau tiêm.",
-  "Vi-rút RNA có thể đột biến khi nhân lên, tạo ra các biến thể di truyền đôi khi ảnh hưởng đến khả năng lây truyền, sự nhận diện của hệ miễn dịch hoặc hiệu quả của các biện pháp phòng ngừa hiện có.",
-  "Vì sốt là một triệu chứng chung của nhiều bệnh lý nhiễm trùng và không nhiễm trùng, bác sĩ lâm sàng phải xem xét thêm các bằng chứng khác trước khi xác định nguyên nhân gốc rễ của bệnh.",
-  "Dù một số bệnh nhân cảm thấy lo âu khi nhìn thấy kim tiêm y tế, bác sĩ thường có thể giảm bớt sự khó chịu bằng cách giải thích quy trình và áp dụng các kỹ thuật kiểm soát đau phù hợp.",
-  "Đối với những người từng trải qua sang chấn y tế trước đây, ngay cả các thủ thuật lâm sàng thường quy cũng có thể gây căng thẳng dữ dội, khiến việc giao tiếp tinh tế và chăm sóc lấy bệnh nhân làm trung tâm trở nên đặc biệt quan trọng.",
-  "Các nghiên cứu dịch tễ học quy mô lớn không tìm thấy bằng chứng đáng tin cậy nào cho thấy tiêm chủng định kỳ ở trẻ em gây ra chứng tự kỷ, bất chấp việc những tuyên bố sai lệch vẫn tồn tại trong một số cuộc thảo luận công khai.",
-  "Sau khi phát hiện nhiều ca bệnh có liên hệ dịch tễ, cơ quan y tế đã điều tra đợt bùng phát để xác định nguồn lây, nhận diện các cộng đồng bị ảnh hưởng và triển khai biện pháp khoanh vùng phù hợp.",
-  "Vì bệnh sởi rất dễ lây, ngay cả một sự sụt giảm tương đối nhỏ trong miễn dịch cộng đồng cũng có thể làm tăng nguy cơ lây truyền tại trường học và các môi trường đông đúc khác.",
-  "Trước khi các chiến dịch tiêm chủng rộng rãi làm giảm mạnh tỷ lệ mắc trên toàn cầu, bệnh bại liệt từng gây ra những đợt bùng phát tàn khốc đôi khi dẫn đến khuyết tật vĩnh viễn ở trẻ em mắc bệnh.",
-  "Sự lây lan nhanh chóng của dịch nhiễm trùng qua nhiều tỉnh đã thúc đẩy giới chức tuyên bố dịch bệnh và huy động thêm nhân lực y tế, cơ sở chẩn đoán cùng vật tư khẩn cấp.",
-  "Trong những trường hợp nặng, tổn thương hệ thần kinh có thể dẫn đến liệt một phần hoặc toàn phần, khiến người bệnh không thể chủ động cử động một số cơ nhất định.",
-  "Các tổ chức y tế quốc tế đã nỗ lực hàng thập kỷ để xóa sổ một số bệnh có thể phòng ngừa bằng vắc-xin, dù bất ổn chính trị và sự tiếp cận y tế không đồng đều đã làm phức tạp những nỗ lực này.",
-  "Một số vi sinh vật có thể xâm nhập vào mô của vật chủ bằng cách khai thác điểm yếu ở các hàng rào vật lý hoặc né tránh hàng rào miễn dịch, từ đó tạo ra những ổ nhiễm trùng khó loại bỏ.",
-  "Để giảm thiểu nguy cơ nhiễm khuẩn trong quá trình phẫu thuật, dụng cụ y tế phải được làm sạch kỹ lưỡng rồi khử trùng bằng các phương pháp đã được kiểm chứng, phù hợp với vật liệu và mục đích sử dụng.",
-  "Một loại vắc-xin hiệu quả cần khơi gợi được phản ứng miễn dịch đủ mạnh để mang lại sự bảo vệ thực chất mà không gây ra mức độ phản ứng bất lợi không thể chấp nhận.",
-  "Trong lịch sử, những cộng đồng thiếu hệ thống vệ sinh và dịch vụ y tế đáng tin cậy đặc biệt dễ bị tổn thương trước các bệnh truyền nhiễm lây lan nhanh trong các khu dân cư quá tải.",
-  "Một số công thức vắc-xin sử dụng các hạt không tự nhân lên trong tế bào vật chủ, nhờ đó tránh được những rủi ro gắn liền với các tác nhân gây nhiễm có khả năng tự sao chép.",
-  "Dù một số người tham gia báo cáo tình trạng mệt nhẹ và khó chịu tạm thời, phương pháp điều trị thử nghiệm nhìn chung được dung nạp tốt, không ghi nhận lo ngại an toàn nghiêm trọng nào trong suốt thời gian theo dõi.",
-  "Các nhà nghiên cứu không phải lúc nào cũng có thể lường trước quỹ đạo tiến hóa chính xác của một loại vi-rút mới nổi, đặc biệt khi mô hình lây truyền của nó chịu ảnh hưởng bởi hành vi con người và điều kiện môi trường khó đoán.",
-  "Để nâng cao hiệu quả của dịch vụ chẩn đoán, các bệnh viện ngày càng sử dụng hệ thống phòng xét nghiệm tự động có thể xử lý số lượng lớn mẫu bệnh phẩm đồng thời giảm khả năng sai sót thường gặp của con người.",
-  "Con người sở hữu một khả năng bẩm sinh trong việc nhận diện các quy luật ở môi trường xung quanh, dù sự phát triển tư duy phân tích tinh vi còn phụ thuộc lớn vào giáo dục và kinh nghiệm.",
-  "Những sinh viên thường xuyên tiếp xúc với văn bản khó, tìm kiếm phản hồi mang tính xây dựng và tự nhìn nhận nghiêm túc về lỗi sai của mình có nhiều khả năng mài giũa được kỹ năng phân tích và lập luận theo thời gian.",
-  "Trường đại học nhấn mạnh rằng sinh viên tốt nghiệp không chỉ nên trở thành những chuyên gia giỏi kỹ thuật mà còn phải là những nhà tư duy trí tuệ có khả năng đặt câu hỏi về các giả định và đánh giá các bằng chứng mâu thuẫn nhau.",
-  "Tác động của trí tuệ nhân tạo vượt xa phạm vi tự động hóa thông thường, đặt ra những câu hỏi sâu sắc về bản sắc nghề nghiệp, trách nhiệm giải trình của thể chế và sự phân bổ cơ hội kinh tế.",
-  "Một bản phân tích toàn diện về bất bình đẳng giáo dục phải bao quát sự khác biệt về thu nhập gia đình, nguồn lực của cơ sở giáo dục, vị trí địa lý và khả năng tiếp cận công nghệ số.",
-  "Dù học trực tuyến đã mở rộng khả năng tiếp cận giáo dục, sinh viên sống ở các cộng đồng bị hạn chế về mặt không gian địa lý vẫn có thể gặp nhiều rào cản lớn khi không có kết nối internet ổn định và cơ sở vật chất học tập phù hợp.",
-  "Việc áp dụng rộng rãi trí tuệ nhân tạo tạo sinh có thể mở ra một kỷ nguyên mới của giáo dục cá nhân hóa, miễn là các cơ sở giáo dục giải quyết được những lo ngại về độ tin cậy, quyền riêng tư và liêm chính học thuật.",
-  "Giới phê bình cho rằng tập đoàn này đã theo đuổi vị thế thống lĩnh thị trường một cách tàn nhẫn, loại bỏ các đối thủ nhỏ hơn bằng chiến lược định giá quyết liệt mà không cân nhắc thỏa đáng đến hậu quả xã hội.",
-  "Dù sự khiêm tốn trí tuệ thường được xem là một đức tính học thuật, nó đòi hỏi các nhà nghiên cứu phải thừa nhận giới hạn của bằng chứng ngay cả khi làm vậy khiến kết luận mà họ ưa thích trở nên yếu đi.",
-  "Thay vì xây dựng một khung khái niệm hoàn toàn mới, các tác giả tìm cách tích hợp một số lý thuyết hiện còn tồn tại vốn trước đây được áp dụng độc lập cho cùng một hiện tượng giáo dục.",
-  "Một cách diễn giải lịch sử thế giới mang tính vị chủng có thể đề cao trải nghiệm và thành tựu của một nhóm văn hóa trong khi gạt ra bên lề những đóng góp quan trọng tương đương từ các xã hội khác.",
-  "Lợi ích của công nghệ giáo dục mới có thể đã bị thổi phồng trong các tài liệu quảng bá, đặc biệt vì các nghiên cứu hiện có chỉ dựa trên mẫu nhỏ và thiếu nhóm đối chứng phù hợp.",
-  "Sự sáng tạo học thuật dễ phát triển mạnh hơn trong những môi trường nơi bất đồng trí tuệ được chào đón và các nhà nghiên cứu có đủ tự do để theo đuổi những câu hỏi phi truyền thống.",
-  "Thay vì coi tiến bộ công nghệ là mục đích tự thân, các nhà hoạch định chính sách nên hình dung một tương lai trong đó đổi mới sáng tạo đóng góp vào hòa nhập xã hội, bền vững môi trường và phúc lợi con người.",
-  "Nhiều cuộc tranh luận giáo dục đương đại xoay quanh mức độ mà các trường đại học nên ưu tiên khả năng tìm việc làm, kiến thức chuyên ngành, trách nhiệm công dân và việc nuôi dưỡng tư duy độc lập.",
-  "Dựa trên những quan sát ban đầu, các nhà nghiên cứu đưa ra giả thuyết rằng sinh viên nhận được phản hồi quá trình sẽ thể hiện sự bền bỉ cao hơn, dù nhận định này vẫn cần được kiểm chứng thực nghiệm một cách có hệ thống.",
-  "Nhà triết học bác bỏ học thuyết phổ biến cho rằng thẩm quyền trí tuệ phải được chấp nhận vô điều kiện, thay vào đó lập luận rằng việc truy vấn lý tính phụ thuộc vào quyền tự do thách thức những niềm tin đã định hình.",
-  "Những người ủng hộ giáo dục công từ lâu đã lập luận rằng mục đích tối hậu của nó nên bao gồm sự cải thiện xã hội chứ không chỉ đơn thuần là chuẩn bị cho cá nhân tham gia thị trường lao động.",
-  "Giảng viên cố gắng điểm xuyết vào bài thảo luận những liên hệ tới triết học cổ điển, lý thuyết chính trị đương đại và các phát triển gần đây trong khoa học nhận thức, dù một số sinh viên thấy lập luận tạo thành khá khó theo dõi.",
-  "Thay vì trình bày các lý thuyết đối lập như loại trừ lẫn nhau, học giả này áp dụng cách tiếp cận biện chứng, trong đó những mâu thuẫn bề ngoài trở thành điểm khởi đầu cho phân tích khái niệm sâu sắc hơn.",
-  "Sự mơ hồ kéo dài trong văn bản chính sách liên quan đến định nghĩa hành vi sai phạm học thuật đã gây ra sự lúng túng cho các giảng viên chịu trách nhiệm áp dụng quy trình kỷ luật mới.",
-  "Rất ít nhà tư tưởng thế kỷ XIX có thể hình dung ra mức độ mà truyền thông kỹ thuật số sẽ làm biến đổi sự hợp tác khoa học, sự tham gia chính trị và các mối quan hệ xã hội thường ngày.",
-  "Việc trình bày có chọn lọc các bằng chứng thống kê chẳng khác nào một sự thao túng dư luận có chủ đích, vì những hạn chế quan trọng bị che giấu trong khi các kết quả có lợi lại liên tục được nhấn mạnh.",
-  "Các cuộc đàm phán được xử lý vụng về đến mức nhiều bên liên quan vốn hợp tác trước đó đã rút lại sự ủng hộ, viện dẫn việc các quan chức không thể ghi nhận những mối quan ngại chính đáng.",
-  "Dù những môn đồ đầu tiên của nhà triết học đã bảo vệ tư tưởng của ông với nhiệt huyết lớn, các thế hệ sau ngày càng nghi ngờ liệu những nguyên lý ấy có thể thích ứng với điều kiện xã hội đang thay đổi hay không.",
-  "Các trường đại học nên tìm cách nuôi dưỡng sự tò mò trí tuệ thông qua học tập dựa trên truy vấn thay vì chỉ khen thưởng sinh viên khi ghi nhớ các cách diễn giải có sẵn.",
-  "Giả định phổ biến rằng các kỳ thi chuẩn hóa cung cấp thước đo khách quan về thành tích giáo dục đã bị thách thức bởi các nhà nghiên cứu tìm hiểu ảnh hưởng kinh tế – xã hội và văn hóa lên kết quả thi.",
-  "Khả năng đánh giá các lời giải thích cạnh tranh, nhận ra điểm yếu phương pháp luận và điều chỉnh kết luận trước bằng chứng mới được xem rộng rãi là dấu hiệu đặc trưng của học thuật nghiêm túc.",
-  "Dù ban đầu nhóm nghiên cứu áp dụng cách tiếp cận thuần túy định lượng, tính phức tạp trong trải nghiệm của người tham gia cuối cùng đã thúc đẩy việc bổ sung các cuộc phỏng vấn định tính.",
-  "Các nhà nghiên cứu trẻ vẫn tỏ ra kính cẩn quá mức đối với người hướng dẫn, hiếm khi phản biện những cách diễn giải đáng ngờ ngay cả khi bằng chứng trái ngược xuất hiện trong quá trình phân tích.",
-  "Việc tiếp xúc kéo dài với các chất kích thích trong không khí có thể gây tổn thương hệ hô hấp, làm suy giảm khả năng trao đổi khí hiệu quả của cơ thể và tăng nguy cơ mắc các bệnh phổi mạn tính.",
-  "Các cơ sở công nghiệp thải chất gây ô nhiễm nguy hại vào bầu khí quyển xung quanh có thể gây rủi ro sức khỏe nghiêm trọng, đặc biệt khi khí thải tích tụ ở các khu đô thị đông dân.",
-  "Các nhà khoa học phân biệt chất gây ô nhiễm dạng khí với vật chất dạng hạt, vốn bao gồm các hạt rắn siêu nhỏ hoặc giọt lỏng lơ lửng trong không khí.",
-  "Các hạt siêu mịn trong không khí có thể thâm nhập sâu vào phổi, nơi một số hạt có thể vượt qua các hàng rào sinh học hoặc kích hoạt phản ứng viêm ảnh hưởng đến các cơ quan khác.",
-  "Sau khi được thải vào khí quyển, một số chất khí có thể khuếch tán qua không khí xung quanh, dù nồng độ cuối cùng của chúng phụ thuộc vào hướng gió, nhiệt độ và độ ổn định của khí quyển.",
-  "Nghiên cứu dịch tễ học đã chỉ ra mối liên hệ giữa việc tiếp xúc lâu dài với ô nhiễm bụi mịn và các tác động bất lợi lên hệ tim mạch, bao gồm nguy cơ mắc bệnh tim và đột quỵ tăng cao.",
-  "Sự đốt cháy không hoàn toàn nhiên liệu hóa thạch có thể giải phóng khí carbon monoxide và các chất độc hại khác, đặc biệt khi động cơ hoặc lò công nghiệp vận hành kém hiệu quả.",
-  "Dù xe điện không phát thải từ ống xả khi vận hành, động cơ thông thường lại thải ra khí thải có thể chứa oxit nitơ, carbon monoxide và các chất ô nhiễm khác.",
-  "Các nhà quy hoạch đô thị đã đề xuất phí ùn tắc và mở rộng mạng lưới giao thông công cộng như những chiến lược tiềm năng nhằm giảm ô nhiễm từ xe cộ tại các quận đô thị đông đúc.",
-  "Trẻ em tiếp xúc với nồng độ cao chất gây dị ứng trong không khí và chất ô nhiễm từ giao thông có thể lên cơn hen suyễn thường xuyên hơn, đặc biệt khi bệnh lý hô hấp nền không được kiểm soát tốt.",
-  "Dù việc thay thế thiết bị công nghiệp lạc hậu có thể giảm đáng kể lượng khí thải, hiếm khi có thể loại bỏ hoàn toàn mọi dạng ô nhiễm khí quyển nếu không có những thay đổi sâu rộng hơn trong sản xuất và tiêu thụ năng lượng.",
-  "Khác với khí thải từ phương tiện đang di chuyển, ô nhiễm từ nguồn cố định bắt nguồn từ một vị trí nhất định, chẳng hạn nhà máy điện, cơ sở sản xuất hoặc nồi hơi công nghiệp.",
-  "Báo cáo đánh giá tác động môi trường đã vấp phải sự soi xét gắt gao của công chúng sau khi các nhà khoa học độc lập phát hiện một số nguồn gây ô nhiễm có khả năng nghiêm trọng đã bị loại khỏi phân tích.",
-  "Sự ra đời của các cảm biến chất lượng không khí giá rẻ đã giúp các tổ chức cộng đồng theo dõi mô hình ô nhiễm tại địa phương, dù vẫn còn nghi ngại về độ chính xác của một số thiết bị bán trên thị trường.",
-  "Dù biện pháp can thiệp đề xuất đòi hỏi chi phí ban đầu đáng kể, lập luận rằng đầu tư phòng ngừa môi trường ít tốn kém hơn điều trị các bệnh liên quan đến ô nhiễm có thể có cơ sở hợp lý.",
-  "Các điều tra viên mô tả hành vi nhiều lần xả thải hóa chất chưa qua xử lý của nhà máy là đáng lên án, đặc biệt vì ban lãnh đạo đã phớt lờ nhiều cảnh báo về hậu quả đối với cư dân lân cận.",
-  "Một số vật liệu xốp có thể hấp thụ các chất gây ô nhiễm trong không khí lên bề mặt của chúng, khiến chúng có tiềm năng hữu ích trong các hệ thống lọc nhằm cải thiện chất lượng không khí trong nhà.",
-  "Một chiến lược phát triển đô thị thực sự bền vững phải cân bằng giữa tăng trưởng kinh tế với bảo tồn tài nguyên, công bằng xã hội và sức khỏe lâu dài của các hệ sinh thái xung quanh.",
-  "Dù nhiều cơ sở công nghiệp góp phần làm suy giảm chất lượng không khí, các điều tra viên xác định phương tiện chạy dầu diesel là thủ phạm chính đứng sau nồng độ nitrogen dioxide cao bất thường.",
-  "Chính phủ đã ban hành các tiêu chuẩn khí thải nghiêm ngặt, yêu cầu nhà sản xuất áp dụng công nghệ sạch hơn và chứng minh sự tuân thủ thông qua kiểm định môi trường độc lập.",
-  "Khi thiếu nước và chất dinh dưỡng đầy đủ, thảm thực vật xung quanh khu vực ô nhiễm bắt đầu héo úa, làm dấy lên lo ngại rằng việc tiếp xúc kéo dài với chất độc đã làm tổn hại hệ sinh thái địa phương.",
-  "Việc phát triển các công nghệ phát thải thấp có giá phải chăng đánh dấu một bước tiến quan trọng hướng tới giảm tác động môi trường của giao thông đô thị, dù vẫn cần đầu tư thêm.",
-  "Vì mức độ phơi nhiễm ô nhiễm không khí phụ thuộc vào điều kiện tích lũy qua nhiều khu dân cư và các mùa, các nhà nghiên cứu đã tính toán một thước đo tổng hợp thay vì dựa vào số liệu từ một trạm quan trắc đơn lẻ.",
-  "Không giống các hạt lớn hơn thường bị giữ lại ở đường hô hấp trên, bụi mịn có thể thâm nhập sâu vào phổi và có thể góp phần gây viêm toàn thân.",
-  "Trong nhiều thập kỷ, khu vực đang công nghiệp hóa nhanh chóng này đã bị hành hạ bởi các đợt khói bụi nghiêm trọng, việc giám sát khí thải yếu kém và sự thực thi quy định môi trường còn hạn chế.",
-  "Công nghệ lọc màng tiên tiến có thể loại bỏ một số chất gây ô nhiễm khỏi nước thải công nghiệp, dù chi phí vận hành và yêu cầu bảo trì có thể hạn chế việc áp dụng ở những nơi thiếu nguồn lực.",
-  "Dù các công nghệ lọc không khí thông thường vẫn được sử dụng rộng rãi, các nhà nghiên cứu đang khám phá những vật liệu thay thế có thể mang lại hiệu suất tương đương với mức tiêu thụ năng lượng thấp hơn.",
-  "Để một phát minh trong phòng thí nghiệm tạo ra tác động môi trường có ý nghĩa, nó phải có khả năng mở rộng quy mô, cho phép tăng cường sản xuất và triển khai mà không làm chi phí hay độ phức tạp kỹ thuật tăng mất cân đối.",
-  "Bất chấp các kết quả sơ bộ đầy hứa hẹn, tiềm năng thương mại của công nghệ này vẫn chưa chắc chắn vì độ bền dài hạn và hiệu suất của nó trong điều kiện vận hành thực tế vẫn chưa được kiểm chứng.",
-  "Thay vì chỉ dựa vào các dự đoán lý thuyết, nhóm nghiên cứu đã đánh giá biện pháp can thiệp dựa trên thực nghiệm bằng cách sử dụng các số đo thực địa thu thập trước và sau khi triển khai."
-].forEach((v,i)=>{if(EXAMS[1].items[20+i])EXAMS[1].items[20+i].vi=v});
-
-Object.assign(GL,{
-  "competition":"sự cạnh tranh","retaliatory actions":"các hành động trả đũa","recognize":"nhận ra","use":"sử dụng","promote":"thúc đẩy",
-  "take place":"diễn ra","occur":"xảy ra","happen":"xảy ra","enthusiastic":"nhiệt tình","energetic":"tràn đầy năng lượng","passionate":"say mê",
-  "unbelievable":"khó tin","unveiled":"được tiết lộ","gifts":"quà tặng","achievements":"thành tựu","rewarding":"đáng làm, bổ ích",
-  "market superiority":"ưu thế thị trường","financial prosperity":"sự thịnh vượng tài chính","trade allegiance":"sự gắn kết thương mại",
-  "economic retaliation":"trả đũa kinh tế","regulatory protection":"bảo hộ theo quy định","trade surplus":"thặng dư thương mại",
-  "market incentive":"động lực thị trường","financial subsidy":"trợ cấp tài chính","free-trade zone":"khu thương mại tự do",
-  "import substitution":"thay thế nhập khẩu","commercial allegiance":"sự gắn kết thương mại","trade retaliation":"trả đũa thương mại",
-  "incentives":"các ưu đãi","allegiances":"lòng trung thành","toxin":"độc tố","the bona fide disease":"căn bệnh thực sự",
-  "an attenuated antigen":"kháng nguyên đã làm yếu","a nonreplicating pathogen":"mầm bệnh không tự nhân lên","a lifelong antibody":"kháng thể suốt đời",
-  "lifelong immunity":"miễn dịch suốt đời","temporary inflammation":"viêm tạm thời","an acute infection":"nhiễm trùng cấp tính",
-  "passive resistance":"sức đề kháng thụ động","sterilized":"đã khử trùng","mutated":"đã đột biến","inoculated":"đã tiêm chủng",
-  "nonreplicating":"không tự nhân lên","mutating":"đột biến","infiltrating":"xâm nhập","well tolerated":"dung nạp tốt",
-  "lifelong":"suốt đời","highly contagious":"rất dễ lây","genetically attenuated":"được làm yếu về mặt di truyền",
-  "inherent ability":"khả năng bẩm sinh","institutional allegiance":"lòng trung thành với thể chế","within":"bên trong","against":"chống lại",
-  "beneath":"bên dưới","spatially constrained":"bị hạn chế về không gian địa lý","empirical":"mang tính thực nghiệm",
-  "encompassed":"đã bao quát","cultivated":"đã nuôi dưỡng","hypothesized":"đã giả thuyết","enacted":"đã ban hành","elicited":"đã khơi gợi",
-  "administered":"đã tiêm/thực hiện","prospects":"triển vọng","pollutants":"các chất gây ô nhiễm","antigens":"các kháng nguyên",
-  "antibodies":"các kháng thể","symptoms":"các triệu chứng","maladies":"các bệnh tật","mutations":"các đột biến","mutation":"sự đột biến",
-  "inoculation":"việc tiêm chủng","influenza":"bệnh cúm","immune response":"phản ứng miễn dịch","nervous tissue":"mô thần kinh",
-  "digestive tract":"đường tiêu hóa","immune system":"hệ miễn dịch","vehicular":"thuộc xe cộ","industrial sanitation":"vệ sinh công nghiệp",
-  "particulate filtration":"lọc bụi hạt","biological contamination":"ô nhiễm sinh học","vehicular exhaust":"khí thải xe cộ",
-  "industrial combustion":"sự đốt cháy công nghiệp","stationary pollution":"ô nhiễm nguồn cố định","rendered":"làm cho",
-  "penetration":"sự thâm nhập","diffusion":"sự khuếch tán","sterilization":"sự khử trùng"
+});
+PEOPLE.forEach(function(p,i){
+  var d = document.createElement('div'); d.className = 'info';
+  d.innerHTML = '<div class="head"><h2 class="title">'+p.name+'</h2><p class="sub">'+p.role+'</p></div><p class="desc">'+p.desc+'</p>';
+  infos.appendChild(d);
+  var b = document.createElement('button'); b.className = 'dot';
+  b.setAttribute('aria-label','Xem '+p.name);
+  b.onclick = function(){ go(i); restart(); };
+  dotsEl.appendChild(b);
 });
 
-const SPLIT=[];
-EXAMS.forEach(s=>{
-  const base=s.title.split(" (")[0],n=Math.ceil(s.items.length/10);
-  for(let k=0;k<n;k++){
-    const part=s.items.slice(k*10,(k+1)*10);
-    SPLIT.push({id:s.id+"_"+(k+1),title:base+(n>1?" · Phần "+(k+1)+"/"+n:"")+" ("+part.length+" câu)",items:part});
-  }
-});
-EXAMS.splice(0,EXAMS.length,...SPLIT);
+var prevIdx = -1, flights = [];
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-let E=null;
-const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const gl=o=>GL[o.toLowerCase().trim()];
-$("eList").innerHTML=EXAMS.map((x,i)=>'<button class="jelly yel big" style="display:block;width:100%;margin:8px 0" data-i="'+i+'">'+esc(x.title)+'</button>').join("");
-$("eList").onclick=e=>{const b=e.target.closest("button");if(b)eStart(EXAMS[+b.dataset.i])};
-$("startExam").onclick=()=>{$("setup").style.display="none";$("exam").style.display="flex";eMenu()};
-function eMenu(){E=null;$("eSets").style.display="flex";$("eBody").style.display="none";$("eProg").textContent="";$("eTitle").textContent="Ôn đề thi"}
-$("eBack").onclick=()=>{if(E)eMenu();else{$("exam").style.display="none";$("setup").style.display="block"}};
-function eStart(set){let items=set.items.slice();if($("eShuf").checked)items=shuffle(items);E={items,i:0,score:0,wrong:[],ans:false,fin:false};$("eSets").style.display="none";$("eBody").style.display="flex";$("eTitle").textContent=set.title.split(" (")[0];eShow()}
-function eShow(){
-  const it=E.items[E.i];E.ans=false;eProg();
-  $("eQ").textContent=it.q;$("eTr").style.display="none";$("eNext").style.display="none";$("eTrBtn").style.display="";
-  const g=it.o.filter(gl).map(o=>"<b>"+esc(o)+"</b>: "+esc(gl(o))).join("<br>");
-  $("eTr").innerHTML=(it.vi?"<p style='margin:0 0 8px'>"+esc(it.vi)+"</p>":"<p style='margin:0 0 8px;opacity:.7'>Câu này chưa có bản dịch cả câu (sẽ bổ sung thêm).</p>")+(g?"<div><b>Nghĩa các đáp án:</b><br>"+g+"</div>":"");
-  $("eOpts").replaceChildren(...shuffle(it.o).map((o,k)=>{const b=document.createElement("button");b.className="opt";b.textContent="ABCD"[k]+". "+o;b.onclick=()=>eAnswer(b,o,it);return b}));
-  $("eBody").scrollTop=0;
+function snap(el, cls){ el.classList.add(cls); }
+function unsnap(el, cls){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.remove(cls); }); }); }
+function finishFlights(){
+  flights.forEach(function(f){
+    clearTimeout(f.t);
+    if(f.fly.parentNode) f.fly.parentNode.removeChild(f.fly);
+    snap(f.slot.el,'snap'); f.slot.el.classList.remove('hold'); unsnap(f.slot.el,'snap');
+  });
+  flights = [];
 }
-function eProg(){$("eProg").textContent="Câu "+(E.i+1)+"/"+E.items.length+" · Đúng "+E.score}
-$("eTrBtn").onclick=()=>{const t=$("eTr");t.style.display=t.style.display==="none"?"block":"none"};
-function eAnswer(b,o,it){
-  if(E.ans)return;E.ans=true;
-  if(o===it.a){E.score++;b.classList.add("ok")}else{b.classList.add("no");E.wrong.push(it)}
-  [...$("eOpts").children].forEach(x=>{if(x.textContent.slice(3)===it.a)x.classList.add("ok")});
-  $("eTr").style.display="block";eProg();
-  $("eNext").textContent=E.i+1>=E.items.length?"Xem kết quả":"Câu tiếp ›";$("eNext").style.display="";
+function relRect(el){
+  var r = el.getBoundingClientRect(), v = vp.getBoundingClientRect();
+  return { l:(r.left-v.left)/v.width*100, t:(r.top-v.top)/v.height*100, w:r.width/v.width*100, h:r.height/v.height*100 };
 }
-$("eNext").onclick=()=>{
-  if(E.fin){eMenu();return}
-  if(E.i+1<E.items.length){E.i++;eShow();return}
-  E.fin=true;const w=E.wrong;
-  $("eQ").innerHTML="🎉 Hoàn thành! Đúng <b>"+E.score+"/"+E.items.length+"</b>"+(w.length?"<div style='margin-top:10px;font-weight:400;font-size:.92rem'>Câu làm sai:<br>"+w.map(x=>"• "+esc(x.q.slice(0,90))+" → <b>"+esc(x.a)+"</b>").join("<br>")+"</div>":"");
-  $("eOpts").innerHTML="";$("eTr").style.display="none";$("eTrBtn").style.display="none";$("eNext").textContent="Về danh sách đề";
-};
-const openM=id=>$(id).classList.add("open");
-function getBest(){try{return JSON.parse(localStorage.getItem("ws_best"))||{}}catch(e){return{}}}
-function saveBest(k,v){const b=getBest();if(v>(b[k]||0)){b[k]=v;try{localStorage.setItem("ws_best",JSON.stringify(b))}catch(e){}}}
-$("bHelp").onclick=()=>openM("mHelp");$("bWords").onclick=()=>openM("mWords");$("bSet").onclick=()=>openM("mSet");
-$("bBest").onclick=()=>{const b=getBest();$("bestTxt").innerHTML="<p>🚀 Bắn từ: <b>"+(b.shoot||0)+"</b></p><p>🃏 Nối thẻ: <b>"+(b.match||0)+"</b></p>";openM("mBest")};
-document.querySelectorAll(".modal").forEach(m=>m.addEventListener("pointerdown",e=>{if(e.target===m||e.target.hasAttribute("data-close"))m.classList.remove("open")}));
-$("start").onclick=begin;$("again").onclick=begin;$("edit").onclick=toSetup;$("quit").onclick=toSetup;
-$("wrap").addEventListener("pointerdown",()=>$("kb").focus());
+function place(el, r){ el.style.left=r.l+'%'; el.style.top=r.t+'%'; el.style.width=r.w+'%'; el.style.height=r.h+'%'; }
+
+function go(n){
+  n = (n + N) % N;
+  var old = prevIdx;
+  finishFlights();
+
+  /* ảnh của ai đang ở khung nào, trước khi chuyển */
+  var oldSlotOf = {};
+  if(old >= 0 && !reduce){
+    slots.forEach(function(s,k){ oldSlotOf[(old + s.off) % N] = k; });
+  }
+  var oldRects = slots.map(function(s){ return relRect(s.el); });
+
+  cur = n;
+
+  var flown = {};
+  slots.forEach(function(s,k){
+    var person = (cur + s.off) % N;
+    var from = oldSlotOf[person];
+    if(from !== undefined && from !== k){
+      flown[from+'-'+person] = true;
+      /* ảnh cũ trong khung nguồn biến mất ngay (đã có ảnh bay thay thế) */
+      var srcImg = slots[from].el.children[person];
+      snap(srcImg,'gone'); unsnap(srcImg,'gone');
+    }
+  });
+
+  slots.forEach(function(s,k){
+    var show = (cur + s.off) % N;
+    var from = oldSlotOf[show];
+    var flies = (from !== undefined && from !== k);
+    if(flies) s.el.classList.add('hold');
+    [].forEach.call(s.el.children, function(im,i){ im.classList.toggle('on', i===show); });
+
+    if(flies){
+      var fly = document.createElement('div'); fly.className = 'flyer';
+      var im = document.createElement('img'); im.src = PEOPLE[show].photo; im.alt = ''; fly.appendChild(im);
+      place(fly, oldRects[from]);
+      vp.appendChild(fly);
+      void fly.offsetWidth; /* ép trình duyệt vẽ vị trí đầu */
+      place(fly, relRect(s.el));
+      var f = { fly:fly, slot:s };
+      f.t = setTimeout(function(){
+        if(fly.parentNode) fly.parentNode.removeChild(fly);
+        snap(s.el,'snap'); s.el.classList.remove('hold'); unsnap(s.el,'snap');
+        flights = flights.filter(function(x){ return x !== f; });
+      }, 1020);
+      flights.push(f);
+    }
+  });
+
+  [].forEach.call(infos.children, function(d,i){
+    if(i===old && old!==cur){
+      d.classList.add('leaving'); setTimeout(function(){ d.classList.remove('leaving'); }, 550);
+    }
+    d.classList.toggle('on', i===cur);
+  });
+  [].forEach.call(dotsEl.children, function(d,i){ d.classList.toggle('on', i===cur); });
+  slots[0].el.setAttribute('aria-label', PEOPLE[cur].name);
+  prevIdx = cur;
+}
+function restart(){ clearInterval(timer); if(AUTO_MS) timer = setInterval(function(){ go(cur+1); }, AUTO_MS); }
+
+/* bấm vào ảnh nhỏ để chuyển tới người đó */
+slots.forEach(function(s){
+  if(!s.off) return;
+  var act = function(){ go(cur + s.off); restart(); };
+  s.el.addEventListener('click', act);
+  s.el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+});
+vp.addEventListener('mouseenter', function(){ clearInterval(timer); });
+vp.addEventListener('mouseleave', restart);
+document.addEventListener('keydown', function(e){
+  if(e.key==='ArrowLeft'){ go(cur-1); restart(); }
+  if(e.key==='ArrowRight'){ go(cur+1); restart(); }
+});
+var x0 = null;
+vp.addEventListener('pointerdown', function(e){ x0 = e.clientX; });
+vp.addEventListener('pointerup', function(e){
+  if(x0===null) return;
+  var dx = e.clientX - x0; x0 = null;
+  if(Math.abs(dx) > 40){ go(cur + (dx<0 ? 1 : -1)); restart(); }
+});
+vp.addEventListener('pointercancel', function(){ x0 = null; });
+
+go(0); restart();
 </script>
 </body>
 </html>
