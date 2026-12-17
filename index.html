@@ -98,6 +98,11 @@
   .step h2{font-weight:500;font-size:clamp(1.2rem,1.8vw,1.5rem);color:var(--ink);margin-bottom:10px}
   .step p{font-size:clamp(.95rem,1.1vw,1.04rem);line-height:1.75;color:var(--text)}
 
+  .step ul{padding-left:1.1em;font-size:clamp(.95rem,1.1vw,1.04rem);line-height:1.75}
+  .step li{margin-bottom:8px}
+  .step ul,.step p+ul{margin-top:8px}
+  .note{border-left:3px solid var(--deep);padding-left:16px;margin-bottom:48px;line-height:1.75}
+
   @media (max-width:760px){
     .intro{grid-template-columns:1fr;gap:16px}
     .steps{grid-template-columns:1fr}
@@ -108,7 +113,7 @@
 <main class="page">
 <header class="intro">
   <h1>How is AI changing the future of education: Perspectives from FPT university lecturers & student.</h1>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+  <p>This project looks at how FPT University students use AI in their studies. We asked three questions: how often students use AI, what they gain and lose from it, and what support they need. Because our sample is small, the results are only a first look.</p>
 </header>
 
 <section class="viewport" id="vp" aria-roledescription="carousel" aria-label="Giới thiệu đội ngũ">
@@ -132,19 +137,32 @@
   <article class="step">
     <span class="n">1</span>
     <h2>Method</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p>We ran a Google Forms survey in December and received 60 responses. They included students in Graphic Design, Information Technology, Economics and Languages.</p>
   </article>
   <article class="step">
     <span class="n">2</span>
     <h2>Findings</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <ul>
+      <li><strong>80%</strong> use AI at least a few times a week.</li>
+      <li><strong>50 of 60</strong> use it to search for academic information. <strong>36</strong> each use it to summarize materials, support writing, and check grammar or translate.</li>
+      <li><strong>47 of 60</strong> say it helps them finish assignments faster, and <strong>32</strong> say it makes difficult topics easier to understand.</li>
+      <li><strong>28</strong> admit they sometimes depend on it without fully understanding the answers or trying on their own.</li>
+      <li>Main difficulties: cost, writing effective prompts, and checking accuracy.</li>
+    </ul>
   </article>
   <article class="step">
     <span class="n">3</span>
     <h2>Final product</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p>A short video of about 5 minutes presenting our findings and recommendations:</p>
+    <ul>
+      <li>Workshops on prompt writing and source checking.</li>
+      <li>More oral questioning in assessments. <strong>40</strong> students agree assessment methods need redesigning.</li>
+      <li>Clear AI rules in every course outline, so AI is used responsibly instead of banned.</li>
+      <li>Training in AI skills, requested by <strong>38</strong> students.</li>
+    </ul>
   </article>
 </section>
+<p class="note"><strong>Limitations:</strong> answers are self-reported. If we remove responses where the same option was chosen for every question, only 5 valid responses remain (the figures on this page include all 60), so more data is needed before drawing firm conclusions.</p>
 </main>
 
 <script>
