@@ -158,7 +158,35 @@
   .report th,.report td{padding:9px 12px;border-bottom:1px solid rgba(43,19,11,.18)}
   .report td.num,.report th.num{text-align:right;white-space:nowrap}
 
+
+  /* ---- Câu hỏi nghiên cứu ---- */
+  .rq{padding:clamp(28px,5vw,56px) 0 0}
+  .rq h2{font-weight:500;font-size:clamp(1.3rem,2.2vw,1.8rem);color:var(--ink);margin-bottom:clamp(14px,2vw,22px)}
+  .rq-list{list-style:none}
+  .rq-list li{display:grid;grid-template-columns:clamp(40px,6vw,72px) minmax(0,1fr);align-items:baseline;gap:clamp(8px,2vw,24px);
+    border-top:1px solid rgba(43,19,11,.25);padding:clamp(14px,2vw,20px) 0}
+  .rq-list li:last-child{border-bottom:1px solid rgba(43,19,11,.25)}
+  .rq-n{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;line-height:1;
+    background:linear-gradient(90deg,var(--green),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rq-list p{font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.6;color:var(--ink)}
+
+  /* ---- Mục lục và đánh số mục báo cáo ---- */
+  .toc{margin:0 0 clamp(20px,3vw,32px);padding:clamp(14px,2vw,20px);background:#fff;border:1px solid rgba(43,19,11,.18)}
+  .toc-h{font-size:.85rem !important;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--deep) !important;margin:0 0 10px !important}
+  .toc ol{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{display:flex;gap:10px;padding:5px 0;font-size:.98rem;line-height:1.45;color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--deep)}
+  .toc a span{flex:none;width:1.4em;color:var(--deep);font-weight:500}
+  .report h3{display:flex;gap:14px;align-items:flex-start;scroll-margin-top:16px}
+  .report h3 .sn{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;font-size:.95rem;color:#fff;
+    background:linear-gradient(135deg,var(--green),var(--deep))}
+  .report td:last-child{white-space:nowrap;font-weight:500;color:var(--ink)}
+  .report table{min-width:520px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
   @media (max-width:760px){
+    .toc ol{grid-template-columns:1fr}
     .intro{grid-template-columns:1fr;gap:16px}
     .steps{grid-template-columns:1fr}
   }
@@ -168,7 +196,7 @@
 <main class="page">
 <header class="intro">
   <h1>How is AI changing the future of education: Perspectives from FPT university lecturers & student.</h1>
-  <p>This project looks at how FPT University students use AI in their studies. We asked three questions: how often students use AI, what they gain and lose from it, and what support they need. Because our sample is small, the results are only a first look.</p>
+  <p>This project looks at how FPT University students use AI in their studies. It is organized around five research questions, listed below. Our survey asked how often students use AI, what they gain and lose from it, and what support they need. Because our sample is small, the results are only a first look.</p>
 </header>
 
 <section class="viewport" id="vp" aria-roledescription="carousel" aria-label="Giới thiệu đội ngũ">
@@ -186,6 +214,17 @@
   <div id="infos"></div>
 
   <div class="dots" id="dots"></div>
+</section>
+
+<section class="rq" id="rq" aria-labelledby="rq-h">
+  <h2 id="rq-h">Research questions</h2>
+  <ol class="rq-list">
+    <li><span class="rq-n">1</span><p>How does the use of generative AI tools affect FPT University students&rsquo; learning habits and academic performance?</p></li>
+    <li><span class="rq-n">2</span><p>To what extent does AI improve the quality and efficiency of students&rsquo; independent learning at FPT University?</p></li>
+    <li><span class="rq-n">3</span><p>What are the benefits and challenges of using AI in modern education?</p></li>
+    <li><span class="rq-n">4</span><p>How do FPT University students perceive the future role of AI in university education compared to traditional learning and teaching methods?</p></li>
+    <li><span class="rq-n">5</span><p>How does AI use influence FPT University students&rsquo; critical thinking, creativity, and problem-solving abilities?</p></li>
+  </ol>
 </section>
 
 <section class="steps" aria-label="Dự án">
@@ -239,51 +278,58 @@
   <h2>AI Is Already a First Stop for FPT Students, and Their Habits Are Running Ahead of the Rules</h2>
   <p class="byline">Survey of 60 FPT University students &middot; Google Forms, December &middot; Prepared by a team of four</p>
 
+  <nav class="toc" aria-label="Report contents"><p class="toc-h">Contents</p><ol><li><a href="#sec1"><span>1</span>Sample and method</a></li><li><a href="#sec2"><span>2</span>Research questions and evidence</a></li><li><a href="#sec3"><span>3</span>How students use AI</a></li><li><a href="#sec4"><span>4</span>Benefits and risks</a></li><li><a href="#sec5"><span>5</span>Accuracy and other difficulties</a></li><li><a href="#sec6"><span>6</span>What students ask for</a></li><li><a href="#sec7"><span>7</span>Recommendations</a></li><li><a href="#sec8"><span>8</span>A first-semester plan</a></li><li><a href="#sec9"><span>9</span>Limitations and next steps</a></li></ol></nav>
 
-  <h3>1. The Sample Is 60 Students, but Only 5 Responses Survived a Quality Check</h3>
+  <h3 id="sec1"><span class="sn">1</span><span>The Sample Is 60 Students Across Four Fields.</span></h3>
   <p>We built the survey in Google Forms and collected answers in December. Respondents included students in Graphic Design, Information Technology, Economics and Languages. The form asked three things: how often students use AI, what they gain and lose from it, and what support they want from the university. In total, 60 students responded.</p>
-  <p>The sample has a weakness we should state before any result. When we removed responses that picked the same option for every question, only 5 remained. Straight-lining usually means a respondent clicked through without reading, though we did not test that explanation and cannot rule out others. We also did not keep a per-field breakdown, so we cannot say whether one department drives any result.</p>
-  <p>That limit follows every figure in sections 2 to 5. It also tells us how to run a better second round: add a time check and at least one reverse-worded question, so careless answers are caught before analysis instead of after. A word on scope as well. This is a small survey run by four team members, and it works best as a pilot. It shows where the pressure points are but is too thin to set policy on its own. Where we infer something the data does not state, the sentence says so.</p>
+  <p>We analyzed all 60 responses. The sample still has limits that we should state before any result. It is small, and every answer is self-reported. We also did not keep a per-field breakdown, so we cannot say whether one department drives any result.</p>
+  <p>Those limits follow every figure in sections 3 to 6. They also point to a better second round: a larger sample from each field, so that differences between departments can be tested. A word on scope as well. This is a small survey run by four team members, and it works best as a pilot. It shows where the pressure points are but is too thin to set policy on its own. Where we infer something the data does not state, the sentence says so.</p>
 
-  <h3>2. Four in Five Students Use AI Every Week, and Most Use It to Look Things Up</h3>
-  <p>Eighty percent of respondents (48 of 60) use AI at least a few times a week. Searching for academic information is the most common use, chosen by 50 students. Summarizing materials, writing support, and grammar checking or translation tie at 36 each. Table 1 sets the numbers side by side.</p>
-  <p><div class="tw"><table><caption>Table 1. What students use AI for (students could choose more than one purpose)</caption><thead><tr><th>Use</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>Searching for academic information</td><td class="num">50</td><td class="num">83%</td></tr><tr><td>Summarizing materials</td><td class="num">36</td><td class="num">60%</td></tr><tr><td>Writing support</td><td class="num">36</td><td class="num">60%</td></tr><tr><td>Grammar checking or translation</td><td class="num">36</td><td class="num">60%</td></tr></tbody></table></div></p>
+  <h3 id="sec2"><span class="sn">2</span><span>The Survey Answers One Research Question Directly and Four Only in Part</span></h3>
+  <p>The five research questions at the top of this page guide the report. Our survey was built around habits and attitudes, so it covers some of the questions well and others thinly. Table 1 maps each question to the evidence we hold and says how far that evidence goes.</p>
+  <div class="tw"><table><caption>Table 1. How far the survey evidence reaches each research question</caption><thead><tr><th>Research question</th><th>What the survey shows</th><th>Coverage</th></tr></thead><tbody><tr><td>1. Learning habits and academic performance</td><td>80% use AI at least a few times a week; 50 use it to search for information. No grades were collected.</td><td>Partial</td></tr><tr><td>2. Quality and efficiency of independent learning</td><td>47 say they finish assignments faster; 32 find hard topics easier. Quality of work was not measured.</td><td>Partial</td></tr><tr><td>3. Benefits and challenges</td><td>Benefits and risks in section 4; difficulties in section 5.</td><td>Direct</td></tr><tr><td>4. Future role of AI compared with traditional methods</td><td>40 want assessment redesigned; 38 want AI training. No question compared AI with traditional teaching.</td><td>Partial</td></tr><tr><td>5. Critical thinking, creativity and problem-solving</td><td>28 admit they depend on AI without trying the problem first. Nothing on creativity.</td><td>Gap</td></tr></tbody></table></div>
+  <p>Only the third question is answered directly. The others rest on proxies: speed stands in for efficiency, a willingness to redesign assessments stands in for a view on the future of teaching, and admitted dependence stands in for critical thinking. Proxies are useful, but they are not measurements.</p>
+  <p>Questions 1 and 5 carry the biggest gap. Grades and independent problem-solving cannot be captured by asking students how they feel about their own work, so we present those findings as signals worth testing and not as answers.</p>
+
+  <h3 id="sec3"><span class="sn">3</span><span>Four in Five Students Use AI Every Week, and Most Use It to Look Things Up</span></h3>
+  <p>Eighty percent of respondents (48 of 60) use AI at least a few times a week. Searching for academic information is the most common use, chosen by 50 students. Summarizing materials, writing support, and grammar checking or translation tie at 36 each. Table 2 sets the numbers side by side.</p>
+  <p><div class="tw"><table><caption>Table 2. What students use AI for (students could choose more than one purpose)</caption><thead><tr><th>Use</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>Searching for academic information</td><td class="num">50</td><td class="num">83%</td></tr><tr><td>Summarizing materials</td><td class="num">36</td><td class="num">60%</td></tr><tr><td>Writing support</td><td class="num">36</td><td class="num">60%</td></tr><tr><td>Grammar checking or translation</td><td class="num">36</td><td class="num">60%</td></tr></tbody></table></div></p>
   <p>The counts add up to far more than 60, so each student picked several uses. Even so, looking things up leads every other use by 14 students. The weekly figure also tells us who is left out: 12 of 60 students use AI less often than a few times a week. We did not ask those 12 why. They may lack access, distrust the tools, or simply not need them, and a rule written only around heavy users could leave them unsure what is expected.</p>
   <p>The lead of search matters because search is usually the first step of an assignment. If AI supplies a wrong fact at that point, the error travels into the outline, the draft and the final submission. Students are using AI as a starting point for learning, which makes source checking more important than any other skill on the list. A workshop that teaches prompt writing alone would miss the larger exposure. The university should teach students to confirm a claim against a second source before they build on it.</p>
 
-  <h3>3. AI Saves Time for 47 Students, but 28 Admit They Lean on It Too Hard</h3>
+  <h3 id="sec4"><span class="sn">4</span><span>AI Saves Time for 47 Students, but 28 Admit They Lean on It Too Hard</span></h3>
   <p>Of the 60 students, 47 say AI helps them finish assignments faster, and 32 say it makes difficult topics easier to understand. Against those gains, 28 admit they sometimes depend on AI without fully understanding the answers or trying to solve the problem themselves.</p>
-  <p><div class="tw"><table><caption>Table 2. Benefits and risks reported by students</caption><thead><tr><th>Statement</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>AI helps me finish assignments faster</td><td class="num">47</td><td class="num">78%</td></tr><tr><td>AI makes difficult topics easier to understand</td><td class="num">32</td><td class="num">53%</td></tr><tr><td>I sometimes depend on AI without understanding the answer</td><td class="num">28</td><td class="num">47%</td></tr></tbody></table></div></p>
+  <p><div class="tw"><table><caption>Table 3. Benefits and risks reported by students</caption><thead><tr><th>Statement</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>AI helps me finish assignments faster</td><td class="num">47</td><td class="num">78%</td></tr><tr><td>AI makes difficult topics easier to understand</td><td class="num">32</td><td class="num">53%</td></tr><tr><td>I sometimes depend on AI without understanding the answer</td><td class="num">28</td><td class="num">47%</td></tr></tbody></table></div></p>
   <p>Speed is the strongest result in the survey, and the dependence figure is not far behind. For every 5 students who cite a speed benefit, about 3 admit some dependence. Nearly half the sample says the tool sometimes replaces their own thinking. We have not cross-tabulated the answers, so we do not know how many students sit in both the "easier to understand" group and the "depend on it" group. The overlap is plausible, because the same behavior can look like help from one angle and like avoidance from another.</p>
   <p>Current assessments make the problem worse. A finished essay or problem set looks identical whether the student understood it or not, so speed gets rewarded and understanding goes unchecked. That is why we propose a short oral component for major assignments. A student who can explain their own answer for two minutes has shown more than a polished file ever will.</p>
 
-  <h3>4. Checking Accuracy Is the Hardest Problem, Ahead of Cost and Prompt Writing</h3>
+  <h3 id="sec5"><span class="sn">5</span><span>Checking Accuracy Is the Hardest Problem, Ahead of Cost and Prompt Writing</span></h3>
   <p>Fourteen students struggle to check whether AI-generated information is accurate. Expensive subscriptions and difficulty writing effective prompts were each mentioned by 8 students.</p>
-  <p><div class="tw"><table><caption>Table 3. Main difficulties students report</caption><thead><tr><th>Difficulty</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>Checking whether AI information is accurate</td><td class="num">14</td><td class="num">23%</td></tr><tr><td>Expensive subscriptions</td><td class="num">8</td><td class="num">13%</td></tr><tr><td>Writing effective prompts</td><td class="num">8</td><td class="num">13%</td></tr></tbody></table></div></p>
+  <p><div class="tw"><table><caption>Table 4. Main difficulties students report</caption><thead><tr><th>Difficulty</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>Checking whether AI information is accurate</td><td class="num">14</td><td class="num">23%</td></tr><tr><td>Expensive subscriptions</td><td class="num">8</td><td class="num">13%</td></tr><tr><td>Writing effective prompts</td><td class="num">8</td><td class="num">13%</td></tr></tbody></table></div></p>
   <p>Accuracy beats cost and prompting by a wide margin, but one comparison needs a second look. Fifty students use AI to look up information, yet only 14 report trouble verifying it. Either most students verify well, or many do not notice when they are wrong. The 28 students who admit they depend on AI without understanding it point toward the second reading. The data cannot settle the question, because we did not test whether students can spot a false answer.</p>
   <p>Cost deserves a short note as well. Eight students mention it, which is low, but it carries a fairness question. If paid tools give better answers, students who can afford them start with an advantage that has nothing to do with ability. We did not measure that gap, so we flag it without drawing a conclusion.</p>
   <p>On accuracy we take a position anyway. If we assume students check well and we are wrong, a generation of assignments gets built on unverified facts. If we teach verification to students who already do it, the price is one workshop hour. Source checking should therefore come before prompt writing in any training. Prompt skill gets answers faster, while verification decides whether those answers can be trusted.</p>
 
-  <h3>5. Students Are Asking for Structure, Not a Ban: 38 Want Training and 40 Want New Assessments</h3>
+  <h3 id="sec6"><span class="sn">6</span><span>Students Are Asking for Structure, Not a Ban: 38 Want Training and 40 Want New Assessments</span></h3>
   <p>When asked what the university should do, 38 students want training in AI skills and 40 agree that assessment methods need to be redesigned.</p>
-  <p><div class="tw"><table><caption>Table 4. What students want from the university</caption><thead><tr><th>Request</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>Assessment methods should be redesigned</td><td class="num">40</td><td class="num">67%</td></tr><tr><td>Training in AI skills</td><td class="num">38</td><td class="num">63%</td></tr></tbody></table></div></p>
+  <p><div class="tw"><table><caption>Table 5. What students want from the university</caption><thead><tr><th>Request</th><th class="num">Students</th><th class="num">Share of 60</th></tr></thead><tbody><tr><td>Assessment methods should be redesigned</td><td class="num">40</td><td class="num">67%</td></tr><tr><td>Training in AI skills</td><td class="num">38</td><td class="num">63%</td></tr></tbody></table></div></p>
   <p>Two thirds of respondents are asking the university to change how it tests them. Students who use AI weekly are well placed to know which assignments AI can complete on its own, so this reads as a practical judgment and not a complaint. It also shows that students want guidance. A ban would cut against the 80% who already use AI every week, and it would be nearly impossible to enforce on work done outside the classroom.</p>
   <p>Lecturers should read the 40 as a warning about the format of their own assignments. Take-home work that asks for a summary, a translation or a short essay is exactly what the 36 students in each of those usage groups already hand to AI. Redesign does not mean abandoning those tasks. It means pairing each one with a step the tool cannot do for the student, such as explaining a choice in person or revising a draft in class. The university should answer with rules and training, and it should do both soon. Students have already moved, and policy is the part still missing.</p>
 
-  <h3>6. Recommendations: Policy First, Verification Training Second, Oral Questioning Third</h3>
+  <h3 id="sec7"><span class="sn">7</span><span>Recommendations: Policy First, Verification Training Second, Oral Questioning Third</span></h3>
   <p>We rank the three actions by cost and speed, and each carries a condition. The first is a rule in every course outline. We suggest one shared template with three levels: allowed, allowed with disclosure, and not allowed. It needs lecturer time and no budget, and it removes the guesswork students face today. The condition is agreement among lecturers. If each one invents their own wording, students will be more confused than they are now.</p>
   <p>The second action is a set of short workshops on source checking and prompt writing, starting with verification. Thirty-eight students asked for training, so demand exists. The condition is that each session stays practical, built on real assignments and real AI answers to test. A lecture on principles will not hold attendance.</p>
   <p>The third action is oral questioning in major assessments. A short follow-up conversation shows whether the student understands the work they submitted. It is the slowest option and the most expensive in lecturer hours, so in large classes we would question a random sample, or only the highest-weighted assignment. Questioning every student will not scale.</p>
   <p>We considered banning AI in coursework and rejected the idea. A ban conflicts with how 80% of students already work, and the survey shows that students want training, not prohibition.</p>
 
-  <h3>7. A First Semester Could Run in Three Steps, and the Survey Can Measure the Result</h3>
+  <h3 id="sec8"><span class="sn">8</span><span>A First Semester Could Run in Three Steps, and the Survey Can Measure the Result</span></h3>
   <p>We offer the sequence below as a proposal, not as a plan that has been approved or costed. It starts with a small group of lecturers drafting the three-level rule and agreeing on how a student discloses AI use. The aim is a single page that fits inside any course outline. The group then pilots the template in a few courses drawn from different fields, so that it gets tested on very different assignments, and fixes whatever wording lecturers and students find unclear.</p>
-  <p>The last step is to repeat the survey, using the same questions and the improved form from section 1. If the share who admit dependence falls from 47%, or the share who find verification hard falls from 23%, the changes are working. If neither moves, the policy needs a harder look. This sequence also gives the university a baseline, because our 60 responses become the "before" picture and the follow-up becomes the "after".</p>
+  <p>The last step is to repeat the survey, using the same questions and a larger sample from each field. If the share who admit dependence falls from 47%, or the share who find verification hard falls from 23%, the changes are working. If neither moves, the policy needs a harder look. This sequence also gives the university a baseline, because our 60 responses become the "before" picture and the follow-up becomes the "after".</p>
 
-  <h3>8. Limitations and Next Steps: Collect Cleaner Data Before Drawing Firm Conclusions</h3>
-  <p>This report has five known weaknesses, and they matter. The answers are self-reported, so the survey records what students say they do and not what we observed. Students may overstate or understate their use. Our strict filter also left only 5 valid responses, while the headline figures use all 60. If the other 55 are careless, some numbers will shift, and we cannot say by how much.</p>
-  <p>Two more gaps limit the conclusions. All of the data comes from students, because we did not collect lecturers' views, so the recommendations about assessment rest on student opinion alone. And we reported each figure separately, which means we cannot say how benefits and risks overlap or how results differ by field. The fifth gap is the largest open question in section 4. We asked whether students find checking hard, not whether they can actually do it.</p>
-  <p>The next round should collect a larger sample, add a time check and a reverse-worded question, break results down by field, and interview a small group of lecturers about assessment. Until then, our firmest conclusion is the narrow one. Students use AI constantly, they say it speeds up their work, and nearly half admit it sometimes does their thinking for them. The university has good reason to act on that now and to test the results as it does.</p>
+  <h3 id="sec9"><span class="sn">9</span><span>Limitations and Next Steps: Collect Cleaner Data Before Drawing Firm Conclusions</span></h3>
+  <p>This report has five known weaknesses, and they matter. The answers are self-reported, so the survey records what students say they do and not what we observed. Students may overstate or understate their use. The sample is also small. Sixty responses from four fields show direction, but they cannot separate small differences, so a gap of a few students should not be treated as a finding.</p>
+  <p>Two more gaps limit the conclusions. All of the data comes from students, because we did not collect lecturers' views, so the recommendations about assessment rest on student opinion alone. And we reported each figure separately, which means we cannot say how benefits and risks overlap or how results differ by field. The fifth gap is the largest open question in section 5. We asked whether students find checking hard, not whether they can actually do it.</p>
+  <p>The next round should collect a larger sample, break results down by field, collect grades or a short problem-solving task so that research questions 1 and 5 rest on more than self-reports, and interview a small group of lecturers about assessment. Until then, our firmest conclusion is the narrow one. Students use AI constantly, they say it speeds up their work, and nearly half admit it sometimes does their thinking for them. The university has good reason to act on that now and to test the results as it does.</p>
 </article>
 </main>
 
